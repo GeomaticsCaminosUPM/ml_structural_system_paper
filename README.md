@@ -1,4 +1,4 @@
-# Estimating building structural systems from footprints: transferability of machine learning models across three Latin American cities
+# Citywide building structural system mapping from sparse field data using satellite data and machine learning
 
 Data and code to reproduce every table and figure of the paper. The models predict the structural system of individual buildings (adobe, reinforced concrete, masonry or steel) from the building footprint, its neighbors and a few low-cost attributes (height, construction era, code level and roof material). They are trained on field surveys from Guatemala City, San José (Costa Rica) and Santo Domingo (Dominican Republic) and evaluated within each city, across cities, across districts of the same city and as a single model trained on the three cities combined.
 
@@ -101,6 +101,8 @@ It also tracks the learning-curve tables, `results/` and `figures/`. Training by
 - **Local recalibration** (`analysis/local_calibration_experiments.py`): the mean probability of the paper's five models recalibrated (logistic regression on the log-probabilities) with the validation set of the training data or with 50, 100 or 300 labeled buildings of the target area, scored with the Brier skill on the remaining target buildings.
 
 The model disagreement analysis (`analysis/disagreement_check.py`, Table 4) is part of the `results` step, which also runs `analysis/uncertainty_flags.py`: four more rules for flagging likely errors (one model differs, two models differ as in the paper, at least two models uncertain between two classes, at least two models whose probabilities differ from the mean of the five). The paper uses "two models differ".
+
+The `results` step also runs `analysis/random_baseline.py` and `analysis/pooled_city_rows.py`: the expected scores of a random baseline (every building gets a class drawn from the class shares of the test set, in closed form) and the three-city rows of Table 3. They feed the baseline columns and rows of Tables 2 and 3.
 
 The experiments are:
 

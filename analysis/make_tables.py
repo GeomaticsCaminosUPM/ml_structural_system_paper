@@ -83,7 +83,7 @@ def table1() -> None:
 
 
 def table2() -> None:
-    res, boot = load("results_analysis"), load("block_bootstrap_ci")
+    res, boot, rnd = load("results_analysis"), load("block_bootstrap_ci"), load("random_baseline")
     if res is None or boot is None:
         print("Table 2 skipped: run the results step first")
         return
@@ -107,8 +107,10 @@ def table2() -> None:
             lines.append(f" & {label} & {f2(r['macro_f1'])} & {ci(boot[exp]['models'][m]['ci95'])} & "
                          f"{f2(r['accuracy'])} & {f2(r['cohen_kappa'])} & {f2(r['tss_macro'])} \\\\")
         maj = entry["majority_baseline"]
-        lines.append(emph_row(["", "Majority baseline", f2(maj["macro_f1"]), "--", f2(maj["accuracy"]),
-                               f2(maj["cohen_kappa"]), f2(maj["tss_macro"])]))
+        lines.append(emph_row(["", "Majority baseline", f2(maj["macro_f1"]), "--", f2(maj["accuracy"]), "--", "--"]))
+        if rnd is not None:
+            lines.append(emph_row(["", "Random baseline", f2(rnd[exp]["macro_f1"]), "--", f2(rnd[exp]["accuracy"]),
+                                   "--", "--"]))
     lines += [r"\bottomrule", r"\end{tabular}"]
     write("table2_base_cities", lines)
 
@@ -119,9 +121,11 @@ def table3() -> None:
         print("Table 3 skipped: run the results step first")
         return
     pooled = load("pooled_city_rows")
-    lines = [r"\begin{tabular}{llrrrrrr}", r"\toprule",
-             r" & & \multicolumn{2}{c}{Macro F1} & & & & \\", r"\cmidrule(lr){3-4}",
-             r"Transfer & Best model & Value & 95\% CI & Majority & $\Delta$F1 & $\kappa$ & TSS \\", r"\midrule"]
+    rnd = load("random_baseline")
+    lines = [r"\begin{tabular}{llrrrrrrr}", r"\toprule",
+             r" & & \multicolumn{2}{c}{Macro F1} & \multicolumn{2}{c}{Baseline F1} & & & \\",
+             r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}",
+             r"Transfer & Best model & Value & 95\% CI & Majority & Random & $\Delta$F1 & $\kappa$ & TSS \\", r"\midrule"]
     blocks = [(r"Leave-one-city-out (trained on the other two cities)", LOO),
               (r"Single-district survey $\to$ larger-area survey, same city", DISTRICT)]
     if pooled is not None:
@@ -129,20 +133,20 @@ def table3() -> None:
     for k, (title, experiments) in enumerate(blocks):
         if k:
             lines.append(r"\midrule")
-        lines.append(rf"\multicolumn{{8}}{{l}}{{\textit{{{title}}}}} \\")
+        lines.append(rf"\multicolumn{{9}}{{l}}{{\textit{{{title}}}}} \\")
         for city, label in CITY_NAMES.items():
             if experiments is None:
                 r = pooled[city]
-                row = (r["model"], r["macro_f1"], r["ci95"], r["majority"]["macro_f1"], r["delta_f1"],
-                       r["cohen_kappa"], r["tss_macro"])
+                row = (r["model"], r["macro_f1"], r["ci95"], r["majority"]["macro_f1"], r["random"]["macro_f1"],
+                       r["delta_f1"], r["cohen_kappa"], r["tss_macro"])
             else:
                 t = pcm["transfer"][experiments[city]]
                 best = t["ranking"][0]
                 row = (best["model"], best["macro_f1"], boot[experiments[city]]["models"][best["model"]]["ci95"],
-                       t["majority_baseline"]["macro_f1"], t["delta_f1"]["delta"], best["cohen_kappa"],
-                       best["tss_macro"])
-            m, f1, interval, maj, delta, kappa, tss = row
-            lines.append(f"{label} & {MODEL_NAMES[m]} & {f2(f1)} & {ci(interval)} & {f2(maj)} & {signed(delta)} & "
+                       t["majority_baseline"]["macro_f1"], rnd[experiments[city]]["macro_f1"], t["delta_f1"]["delta"],
+                       best["cohen_kappa"], best["tss_macro"])
+            m, f1, interval, maj, rand, delta, kappa, tss = row
+            lines.append(f"{label} & {MODEL_NAMES[m].replace('Logistic Regression', 'Logistic Reg.')} & {f2(f1)} & {ci(interval)} & {f2(maj)} & {f2(rand)} & {signed(delta)} & "
                          f"{f2(kappa)} & {f2(tss)} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     write("table3_transfer", lines)

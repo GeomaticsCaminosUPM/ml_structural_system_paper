@@ -1,0 +1,38 @@
+{
+  "guatemala": {
+    "macro_f1": 0.3333333333333333,
+    "accuracy": 0.7637897403929296
+  },
+  "san_jose": {
+    "macro_f1": 0.3333333333333333,
+    "accuracy": 0.8697125863735439
+  },
+  "santo_domingo": {
+    "macro_f1": 0.5,
+    "accuracy": 0.6007506172839505
+  },
+  "loo_guatemala": {
+    "macro_f1": 0.5,
+    "accuracy": 0.8079299894035763
+  },
+  "loo_san_jose": {
+    "macro_f1": 0.3333333333333333,
+    "accuracy": 0.9159500693970356
+  },
+  "loo_santo_domingo": {
+    "macro_f1": 0.3333333333333333,
+    "accuracy": 0.56381478126681
+  },
+  "zona1_to_zona10": {
+    "macro_f1": 0.5,
+    "accuracy": 0.8119820743452257
+  },
+  "mata_redonda_to_san_jose_sample": {
+    "macro_f1": 0.5,
+    "accuracy": 0.925001394752208
+  },
+  "ensanche_quisquella_to_santo_domingo_center": {
+    "macro_f1": 0.5,
+    "accuracy": 0.550414411176748
+  }
+}

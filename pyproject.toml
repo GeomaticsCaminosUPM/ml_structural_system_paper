@@ -1,7 +1,7 @@
 [project]
 name = "ml-structural-system-paper"
 version = "1.0.0"
-description = "Data and code to reproduce the paper 'Estimating building structural systems from footprints: transferability of machine learning models across three Latin American cities'."
+description = "Data and code to reproduce the paper 'Citywide building structural system mapping from sparse field data using satellite data and machine learning'."
 readme = "README.md"
 license = "EUPL-1.2"
 requires-python = ">=3.12"

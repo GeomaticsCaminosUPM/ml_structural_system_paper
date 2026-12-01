@@ -17,6 +17,7 @@ import numpy as np
 
 from block_bootstrap_ci import N_BOOT, SEED, block_ci
 from present_class_metrics import POOLED_CITY, macro_f1
+from random_baseline import expected_random
 from results_analysis import GROUP_DIR, MODELS, RESULTS_DIR, load_class_names, load_sample_df, model_metrics
 
 warnings.filterwarnings("ignore")
@@ -47,10 +48,11 @@ def main() -> None:
                       "cohen_kappa": met["cohen_kappa"], "tss_macro": met["tss_macro"],
                       "majority": {"macro_f1": maj_met["macro_f1"], "cohen_kappa": maj_met["cohen_kappa"],
                                    "tss_macro": maj_met["tss_macro"]},
+                      "random": expected_random(y, codes, len(names)),
                       "shared_classes": shared["shared_classes"], "n_test": int(mask.sum())}
         print(label, best, f"F1={met['macro_f1']:.3f} CI=[{ci[0]:.3f},{ci[1]:.3f}] "
               f"dF1={out[label]['delta_f1']:+.3f} kappa={met['cohen_kappa']:.3f} tss={met['tss_macro']:.3f} "
-              f"maj={maj_met['macro_f1']:.3f}/{maj_met['cohen_kappa']:.2f}/{maj_met['tss_macro']:.2f}")
+              f"maj={maj_met['macro_f1']:.3f} random={out[label]['random']['macro_f1']:.3f}")
     (RESULTS_DIR / "pooled_city_rows.json").write_text(json.dumps(out, indent=2))
 
 

@@ -116,6 +116,7 @@ def results() -> None:
                    "learning_curve_stats.py",      # learning-curve numbers (Section 5.2)
                    "present_class_metrics.py",     # Table 3, Delta F1 (Section 5.3)
                    "block_bootstrap_ci.py",        # 95% confidence intervals of Tables 2 and 3
+                   "random_baseline.py",           # random baseline of Tables 2 and 3
                    "pooled_city_rows.py",          # three-city model rows of Table 3 (Section 5.3)
                    "disagreement_check.py",        # model disagreement (Section 5.3)
                    "uncertainty_flags.py",         # the same test for rules based on the probabilities (extra, not in the paper)
