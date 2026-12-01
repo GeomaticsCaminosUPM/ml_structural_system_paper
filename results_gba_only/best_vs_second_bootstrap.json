@@ -1,0 +1,32 @@
+{
+  "guatemala": {
+    "best": "HistGradientBoosting",
+    "second": "LogisticRegression",
+    "diff": 0.008765576083775262,
+    "ci95": [
+      -0.05618135418487591,
+      0.07049715130491793
+    ],
+    "includes_zero": true
+  },
+  "san_jose": {
+    "best": "CatBoost",
+    "second": "XGBoost",
+    "diff": 0.013385615803885975,
+    "ci95": [
+      -0.040623059003841215,
+      0.06637376013407335
+    ],
+    "includes_zero": true
+  },
+  "santo_domingo": {
+    "best": "CatBoost",
+    "second": "HistGradientBoosting",
+    "diff": 0.007346521907272141,
+    "ci95": [
+      -0.038992316228214904,
+      0.048090828503142675
+    ],
+    "includes_zero": true
+  }
+}

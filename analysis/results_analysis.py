@@ -32,6 +32,12 @@ RESULTS_DIR.mkdir(exist_ok=True)
 MODELS = ["LogisticRegression", "RandomForest", "XGBoost", "CatBoost", "HistGradientBoosting"]
 
 
+# Ensembles of the five models, added to the per-building table as pred_<name> columns:
+#   EnsembleMean  most probable class of the mean of the five models' probabilities
+#   EnsembleVote  majority vote of the five models' predicted classes (the lowest class wins a tie)
+ENSEMBLES = ["EnsembleMean", "EnsembleVote"]
+
+
 def macro_tss(y_true: np.ndarray, y_pred: np.ndarray, labels: list[int]) -> float:
     cm = confusion_matrix(y_true, y_pred, labels=labels).astype(float)
     total = cm.sum()
@@ -135,7 +141,10 @@ def load_class_names(exp: str) -> dict[int, str]:
 
 def load_sample_df(exp: str) -> pd.DataFrame:
     path = GROUP_DIR / exp / "report" / "per_sample_5models.csv"
-    return pd.read_csv(path)
+    df = pd.read_csv(path)
+    df["pred_EnsembleMean"] = df["ensemble_pred"]
+    df["pred_EnsembleVote"] = [np.bincount(r).argmax() for r in df[[f"pred_{m}" for m in MODELS]].to_numpy()]
+    return df
 
 
 def main() -> None:

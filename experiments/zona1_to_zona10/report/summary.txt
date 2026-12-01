@@ -1,29 +1,29 @@
 Experiment config: /home/miguel/Documents/Proyectos/SismicaUPM/StructuralSystemPaper/code/ml_structural_system_paper/experiments/zona1_to_zona10
 
 === Test Summary ===
-LogisticRegression   macro_f1=0.6613  acc=0.8085  kappa=0.3424  tss=0.5302
-RandomForest         macro_f1=0.6073  acc=0.7571  kappa=0.2506  tss=0.4318
-XGBoost              macro_f1=0.6882  acc=0.9005  kappa=0.3788  tss=0.3226
-CatBoost             macro_f1=0.4836  acc=0.5708  kappa=0.1194  tss=0.3095
-HistGradientBoosting macro_f1=0.3466  acc=0.3681  kappa=0.0552  tss=0.1963
+LogisticRegression   macro_f1=0.7309  acc=0.9059  kappa=0.4621  tss=0.4301
+RandomForest         macro_f1=0.4720  acc=0.5454  kappa=0.1214  tss=0.3339
+XGBoost              macro_f1=0.3696  acc=0.3927  kappa=0.0809  tss=0.2844
+CatBoost             macro_f1=0.1805  acc=0.1810  kappa=0.0170  tss=0.0751
+HistGradientBoosting macro_f1=0.5470  acc=0.6626  kappa=0.1831  tss=0.4023
 
 === Assessment Summary ===
-Inter-model agreement  Fleiss' Kappa=0.1839  95% CI=[0.1698, 0.1977]  contested=0.0%
-Soft ensemble          macro_f1=0.5220  (5 models)
+Inter-model agreement  Fleiss' Kappa=0.1116  95% CI=[0.0989, 0.1235]  contested=0.0%
+Soft ensemble          macro_f1=0.3744  (5 models)
 
 === Feature Importance (consensus across models) ===
-   1. height                               mean rank=5.8
-   2. relativePosition_lateral             mean rank=9.4
-   3. EC8_compactness                      mean rank=9.6
-   4. ASCE7_parallelityAngle               mean rank=11.0
-   5. CSCR2010_eccentricityRatio           mean rank=11.0
-   6. contact_angle                        mean rank=11.4
-   7. GNDTII_beta6_setbackSlenderness      mean rank=11.6
-   8. relativePosition_corner              mean rank=12.0
-   9. NTC23_holeRatio                      mean rank=12.4
-  10. contact_confinementRatio             mean rank=12.6
-  11. ASCE7_holeRatio                      mean rank=13.4
-  12. ASCE7_setbackRatio                   mean rank=13.8
-  13. polsby_popper                        mean rank=13.8
-  14. roof_material_dark_shadow            mean rank=14.0
-  15. roof_material_metallic               mean rank=14.2
+   1. roof_material_metallic               mean rank=5.0
+   2. code_quality                         mean rank=6.6
+   3. EC8_eccentricityRatio                mean rank=8.4
+   4. roof_material_dark_shadow            mean rank=10.2
+   5. ASCE7_holeRatio                      mean rank=10.2
+   6. GNDTII_beta6_setbackSlenderness      mean rank=10.4
+   7. GNDTII_beta1_mainShapeSlenderness    mean rank=10.4
+   8. relativePosition_corner              mean rank=11.6
+   9. height                               mean rank=11.8
+  10. contact_angle                        mean rank=13.6
+  11. GNDTII_beta2_setbackRatio            mean rank=14.2
+  12. contact_force                        mean rank=14.2
+  13. CSCR2010_eccentricityRatio           mean rank=14.8
+  14. EC8_compactness                      mean rank=15.0
+  15. ASCE7_setbackRatio                   mean rank=15.6

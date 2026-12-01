@@ -1,8 +1,7 @@
-"""Tables 1-4 of the paper as LaTeX ``tabular`` environments.
+"""Tables 1-6 of the paper as LaTeX ``tabular`` environments.
 
-Reads the JSON files written by the ``results`` step of reproduce_paper.py (and,
-for Table 4, the per-building predictions of experiments/all_cities) and
-writes results/tables/table{1,2,3,4}_*.tex. Tables whose inputs are missing
+Reads the JSON files written by the ``results`` step of reproduce_paper.py and
+writes results/tables/table{1,...,6}_*.tex. Tables whose inputs are missing
 are skipped with a message.
 """
 from __future__ import annotations
@@ -10,7 +9,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from results_analysis import load_class_names, load_sample_df, majority_baseline, model_metrics
+from results_analysis import ENSEMBLES, load_class_names, load_sample_df, majority_baseline, model_metrics
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
@@ -24,6 +23,7 @@ MODEL_NAMES = {  # display order: alphabetical, as in the paper
     "RandomForest": "Random Forest",
     "XGBoost": "XGBoost",
 }
+ENSEMBLE_NAMES = {"EnsembleMean": "Ensemble, mean prob.", "EnsembleVote": "Ensemble, vote"}
 CITY_NAMES = {"Guatemala": "Guatemala City", "San Jose": r"San Jos\'e", "Santo Domingo": "Santo Domingo"}
 BASE_EXP = {"Guatemala": "guatemala", "San Jose": "san_jose", "Santo Domingo": "santo_domingo"}
 LOO = {"Guatemala": "loo_guatemala", "San Jose": "loo_san_jose", "Santo Domingo": "loo_santo_domingo"}
@@ -49,7 +49,7 @@ def signed(v: float) -> str:
 
 
 def thousands(n: int) -> str:
-    return f"{n:,}".replace(",", "{,}")
+    return str(n)
 
 
 def emph_row(cells: list[str]) -> str:
@@ -101,6 +101,11 @@ def table2() -> None:
             first = CITY_NAMES[city] if i == 0 else ""
             lines.append(f"{first} & {label} & {f1} & {ci(boot[exp]['models'][m]['ci95'])} & "
                          f"{f2(r['accuracy'])} & {f2(r['cohen_kappa'])} & {f2(r['tss_macro'])} \\\\")
+        df, labels = load_sample_df(exp), sorted(load_class_names(exp))
+        for m, label in ENSEMBLE_NAMES.items():  # ensembles of the five models, not counted for the bold best
+            r = model_metrics(df, m, labels)
+            lines.append(f" & {label} & {f2(r['macro_f1'])} & {ci(boot[exp]['models'][m]['ci95'])} & "
+                         f"{f2(r['accuracy'])} & {f2(r['cohen_kappa'])} & {f2(r['tss_macro'])} \\\\")
         maj = entry["majority_baseline"]
         lines.append(emph_row(["", "Majority baseline", f2(maj["macro_f1"]), "--", f2(maj["accuracy"]),
                                f2(maj["cohen_kappa"]), f2(maj["tss_macro"])]))
@@ -131,37 +136,89 @@ def table3() -> None:
             maj = t["majority_baseline"]
             lines.append(emph_row(["", "Majority baseline", f2(maj["macro_f1"]), "--", "--",
                                    f2(maj["cohen_kappa"]), f2(maj["tss_macro"])]))
+    pooled = load("pooled_city_rows")
+    if pooled is not None:
+        lines += [r"\midrule", r"\multicolumn{7}{l}{\textit{Trained on the combined data of the three cities}} \\"]
+        for city, label in CITY_NAMES.items():
+            r = pooled[{"Guatemala": "Guatemala", "San Jose": "San Jose", "Santo Domingo": "Santo Domingo"}[city]]
+            lines.append(f"{label} & {MODEL_NAMES[r['model']]} & {f2(r['macro_f1'])} & {ci(r['ci95'])} & "
+                         f"{signed(r['delta_f1'])} & {f2(r['cohen_kappa'])} & {f2(r['tss_macro'])} \\\\")
+            maj = r["majority"]
+            lines.append(emph_row(["", "Majority baseline", f2(maj["macro_f1"]), "--", "--",
+                                   f2(maj["cohen_kappa"]), f2(maj["tss_macro"])]))
     lines += [r"\bottomrule", r"\end{tabular}"]
     write("table3_transfer", lines)
 
 
 def table4() -> None:
-    pcm, boot = load("present_class_metrics"), load("block_bootstrap_ci")
-    if pcm is None or boot is None:
+    """Disagreement among the five models as an error detector in the transfer settings."""
+    dis = load("disagreement_check")
+    if dis is None or any("lift_two_differ" not in dis.get(e, {}) for e in [*LOO.values(), *DISTRICT.values()]):
         print("Table 4 skipped: run the results step first")
         return
-    df = load_sample_df("all_cities")
-    labels = sorted(load_class_names("all_cities"))
-    per_city = pcm["pooled_per_city"]
-    overall = {m: boot["all_cities"]["models"][m]["macro_f1"] for m in MODEL_NAMES}
-    kappa = {m: model_metrics(df, m, labels)["cohen_kappa"] for m in MODEL_NAMES}
-    cols = [("All", overall)] + [(c, {m: per_city[c]["models"][m]["macro_f1"] for m in MODEL_NAMES})
-                                 for c in CITY_NAMES]
-    best = {name: max(vals.values()) for name, vals in cols}
-
-    def cell(name: str, vals: dict, m: str) -> str:  # bold the best per column, exact ties included
-        return rf"\textbf{{{f2(vals[m])}}}" if abs(vals[m] - best[name]) < 1e-9 else f2(vals[m])
-
-    lines = [r"\begin{tabular}{lrrrrrr}", r"\toprule", r" & \multicolumn{5}{c}{Macro F1} & \\",
-             r"\cmidrule(lr){2-6}", r"Model & All & 95\% CI & GT & SJ & SD & $\kappa$ \\", r"\midrule"]
-    for m, label in MODEL_NAMES.items():
-        lines.append(f"{label} & {cell('All', overall, m)} & {ci(boot['all_cities']['models'][m]['ci95'])} & "
-                     + " & ".join(cell(c, vals, m) for c, vals in cols[1:]) + f" & {f2(kappa[m])} \\\\")
-    maj = majority_baseline(df, labels)
-    lines.append(emph_row(["Majority baseline", f2(maj["macro_f1"]), "--", "--", "--", "--",
-                           f2(maj["cohen_kappa"])]))
+    pct = lambda v, d=0: rf"{100 * v:.{d}f}\%"
+    lines = [r"\begin{tabular}{lrrrrr}", r"\toprule",
+             r" & Flagged & \multicolumn{2}{c}{Error rate} & Errors & Errors per \\",
+             r"\cmidrule(lr){3-4}",
+             r"Transfer & buildings & Flagged & Others & found & building \\", r"\midrule"]
+    for title, experiments in [("Leave-one-city-out (trained on the other two cities)", LOO),
+                               (r"Single-district survey $\to$ larger-area survey, same city", DISTRICT)]:
+        if experiments is DISTRICT:
+            lines.append(r"\midrule")
+        lines.append(rf"\multicolumn{{6}}{{l}}{{\textit{{{title}}}}} \\")
+        for city, exp in experiments.items():
+            r = dis[exp]
+            lines.append(f"{CITY_NAMES[city]} & {pct(r['share_two_differ'], 1)} & {pct(r['error_rate_two_differ'])} & "
+                         f"{pct(r['error_rate_fewer_than_two_differ'])} & {pct(r['share_errors_two_differ'])} & "
+                         rf"{r['lift_two_differ']:.1f}$\times$ \\")
     lines += [r"\bottomrule", r"\end{tabular}"]
-    write("table4_pooled", lines)
+    write("table4_disagreement", lines)
+
+
+def table5() -> None:
+    """Height source of the labeled buildings and the scores with the satellite height alone and with the best source."""
+    src, final = load("height_sources"), load("results_analysis")
+    atlas_path = ROOT / "results_gba_only" / "results_analysis.json"
+    if src is None or final is None or not atlas_path.exists():
+        print("Table 5 skipped: needs results/height_sources.json, the results step and results_gba_only/")
+        return
+    atlas = json.loads(atlas_path.read_text())
+    best = lambda res, city: res["base_cities"][city]["ranking"][0]
+    lines = [r"\begin{tabular}{lrrrcc}", r"\toprule",
+             r" & \multicolumn{3}{c}{Buildings by height source} & \multicolumn{2}{c}{Best macro F1 ($\kappa$)} \\",
+             r"\cmidrule(lr){2-4}\cmidrule(lr){5-6}", r"City & Drone & Stories & GBA & GBA only & Best source \\", r"\midrule"]
+    for city, label in CITY_NAMES.items():
+        c = src["counts"][city]
+        a, f = best(atlas, city), best(final, city)
+        lines.append(f"{label} & {thousands(c['drone'])} & {thousands(c['stories'])} & {thousands(c['atlas'])} & "
+                     f"{f2(a['macro_f1'])} ({f2(a['cohen_kappa'])}) & {f2(f['macro_f1'])} ({f2(f['cohen_kappa'])}) \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    write("table5_heights", lines)
+
+
+def table6() -> None:
+    """Brier score of the mean probability of the five models and its skill, raw and recalibrated."""
+    cal = load("local_calibration_experiments")
+    if cal is None:
+        print("Table 6 skipped: run analysis/local_calibration_experiments.py (extra step) first")
+        return
+    names = {**{BASE_EXP[c]: CITY_NAMES[c] for c in BASE_EXP},
+             "loo_guatemala": "LOO Guatemala City", "loo_san_jose": r"LOO San Jos\'e", "loo_santo_domingo": "LOO Santo Domingo",
+             "zona1_to_zona10": "Zona 1 to Zona 10", "mata_redonda_to_san_jose_sample": r"Mata Redonda to San Jos\'e",
+             "ensanche_quisquella_to_santo_domingo_center": "Ensanche to Santo Domingo"}
+    sk = lambda v: signed(v / 100).replace(".00", "").replace(f"{abs(v) / 100:.2f}", f"{abs(v):.0f}")
+    lines = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
+             r" & \multicolumn{2}{c}{Brier score} & \multicolumn{4}{c}{Brier skill (\%)} \\",
+             r"\cmidrule(lr){2-3}\cmidrule(lr){4-7}", r"Experiment & Baseline & Models & Raw & Validation & 50 labels & 300 labels \\", r"\midrule"]
+    for i, (exp, label) in enumerate(names.items()):
+        if i == 3:
+            lines.append(r"\midrule")
+        r = cal[exp]
+        b0, b = r["baseline_brier"], r["baseline_brier"] * (1 - r["raw"] / 100)
+        lines.append(f"{label} & {b0:.3f} & {b:.3f} & {sk(r['raw'])} & {sk(r['source val'])} & "
+                     f"{sk(r['50 local vs training shares'])} & {sk(r['300 local vs training shares'])} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    write("table6_brier", lines)
 
 
 if __name__ == "__main__":
@@ -169,3 +226,5 @@ if __name__ == "__main__":
     table2()
     table3()
     table4()
+    table5()
+    table6()

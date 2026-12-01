@@ -65,6 +65,7 @@ XGBoost and CatBoost train on the GPU when CUDA is available and on the CPU othe
 python reproduce_paper.py                                         # everything, several hours
 python reproduce_paper.py figures tables                          # selected steps
 python reproduce_paper.py experiments --experiments santo_domingo # selected experiments
+python reproduce_paper.py extra                                   # extra analyses, not in the paper
 ```
 
 | Step | What it does | Output |
@@ -73,8 +74,9 @@ python reproduce_paper.py experiments --experiments santo_domingo # selected exp
 | `learning_curve` | Learning curve of XGBoost in each city (Section 5.2) | `experiments/learning_curve_summary.csv` |
 | `results` | Every number in the tables and text | `results/*.json` |
 | `figures` | Figures 1 to 7 | `figures/*.jpg` |
-| `tables` | Tables 1 to 4 | `results/tables/*.tex` |
+| `tables` | Tables 1 to 6 (Tables 5 and 6 need `results/height_sources.json`, `results_gba_only/` and the `extra` step) | `results/tables/*.tex` |
 | `map` | Data of the interactive map | `docs/map/data/` |
+| `extra` | Analyses that are not in the paper (see below). Not part of the default run | `results/class_set_experiments.json`, `results/probability_experiments.json` |
 
 Every run trains the models from scratch: the `experiments` and `learning_curve` steps first delete the splits, models and reports of earlier runs. To continue an interrupted run instead, add `--resume`. Figures 1 to 3 and Table 1 only need the data, so `python reproduce_paper.py figures` draws them right after installation (Figures 4 to 7 need the earlier steps).
 
@@ -87,12 +89,25 @@ A run's outputs are meant to be committed, so the results can be reused without 
 
 It also tracks the learning-curve tables, `results/` and `figures/`. Training by-products (the MLflow database, CatBoost logs, training and validation splits, per-repeat learning-curve models) are ignored. Any output over 30 MB is added to `.gitignore` at the end of each run.
 
+### Extra analyses (not in the paper)
+
+`python reproduce_paper.py extra` needs the `experiments` step first and adds:
+
+- **Class sets** (`extra_experiments.py`, `analysis/class_set_experiments.py`): for the six experiments with more than two classes, a two-class variant (`<name>_2class`: confined and reinforced masonry against reinforced concrete, every other building removed) and a three-class variant (`<name>_3class`: those two plus one class of unreinforced masonry, steel, wood and adobe). Macro F1 changes meaning with the classes, so they are compared on the F1 of M and CR and on kappa.
+- **Class probabilities** (`analysis/probability_experiments.py`): Brier skill of the per-building probabilities against the training class shares, for the paper's models, four probability-only models trained without class weights or resampling, logistic and out-of-fold corrections, a correction with the class shares of the target estimated from 50 or 300 labeled buildings, and the average of the four models.
+- **Heights** (`analysis/set_heights.py`): the height of each building is the drone height if available, else the surveyed number of floors times 3 m, else the GlobalBuildingAtlas height. It needs the authors' unaltered data, so like `footprint_features.py` it is not part of `reproduce_paper.py`.
+
+- **Label shift** (`analysis/label_shift_experiments.py`): the probabilities of the four models with the class shares adjusted (to the training shares, estimated by EM without labels, estimated from 50 or 300 labeled target buildings, or the true shares as an upper bound). It gives no consistent gain.
+- **Local recalibration** (`analysis/local_calibration_experiments.py`): the mean probability of the paper's five models recalibrated (logistic regression on the log-probabilities) with the validation set of the training data or with 50, 100 or 300 labeled buildings of the target area, scored with the Brier skill on the remaining target buildings.
+
+The model disagreement analysis (`analysis/disagreement_check.py`, Table 4) is part of the `results` step, which also runs `analysis/uncertainty_flags.py`: four more rules for flagging likely errors (one model differs, two models differ as in the paper, at least two models uncertain between two classes, at least two models whose probabilities differ from the mean of the five). The paper uses "two models differ".
+
 The experiments are:
 
 - `guatemala`, `san_jose`, `santo_domingo`: one model per city (Section 5.1).
 - `loo_guatemala`, `loo_san_jose`, `loo_santo_domingo`: trained on two cities, tested on the third (Section 5.3).
 - `zona1_to_zona10`, `mata_redonda_to_san_jose_sample`, `ensanche_quisquella_to_santo_domingo_center`: trained on one district, tested on the larger survey of the same city (Section 5.3).
-- `all_cities`: one model for the three cities (Section 5.4).
+- `all_cities`: one model for the three cities (Section 5.3).
 - `guatemala_no_roof_code_year`, `san_jose_no_roof_code_year`, `santo_domingo_no_roof_code_year`: city models without roof material, code level and construction era (Section 5.5).
 
 ## Interactive map
@@ -108,9 +123,9 @@ The experiments are:
 - training of a chosen experiment from scratch, or of the full paper
 - maps of the spatial split, the test predictions, the errors and the agreement between models
 - confusion matrices and score tables
-- the paper's Tables 2 to 4 and Figures 4 to 7 after a full run
+- the paper's Tables 2 and 3 and Figures 4 to 7 after a full run
 
-Open it in [Google Colab](https://colab.research.google.com/github/GeomaticsCaminosUPM/ml_structural_system_paper/blob/main/paper_results.ipynb) with a GPU runtime: the first cell clones this repository and installs everything. To run it locally, use `uv sync --group notebook` and start Jupyter from the repository root.
+Open it in [Google Colab](https://colab.research.google.com/github/GeomaticsCaminosUPM/ml_structural_system_paper/blob/main/paper_results.ipynb) with a GPU runtime: the first cell clones this repository and installs everything. To run it locally, start Jupyter from the repository root (for example `uv run --group notebook --with jupyterlab jupyter lab`): the first cell installs whatever the kernel lacks.
 
 ## Results
 

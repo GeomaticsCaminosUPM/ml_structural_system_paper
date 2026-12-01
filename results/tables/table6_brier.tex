@@ -1,0 +1,18 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Brier score} & \multicolumn{4}{c}{Brier skill (\%)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}
+Experiment & Baseline & Models & Raw & Validation & 50 labels & 300 labels \\
+\midrule
+Guatemala City & 0.236 & 0.175 & $+26$ & $+28$ & $+17$ & $+27$ \\
+San Jos\'e & 0.131 & 0.101 & $+23$ & $+36$ & $+11$ & $+34$ \\
+Santo Domingo & 0.403 & 0.056 & $+86$ & $+86$ & $+84$ & $+84$ \\
+\midrule
+LOO Guatemala City & 0.194 & 0.138 & $+29$ & $+29$ & $+28$ & $+30$ \\
+LOO San Jos\'e & 0.114 & 0.236 & $-108$ & $-272$ & $+41$ & $+50$ \\
+LOO Santo Domingo & 0.544 & 0.266 & $+51$ & $+63$ & $+59$ & $+63$ \\
+Zona 1 to Zona 10 & 0.203 & 0.224 & $-11$ & $+1$ & $+27$ & $+30$ \\
+Mata Redonda to San Jos\'e & 0.075 & 0.058 & $+23$ & $-66$ & $+18$ & $+24$ \\
+Ensanche to Santo Domingo & 0.450 & 0.136 & $+70$ & $+66$ & $+75$ & $+76$ \\
+\bottomrule
+\end{tabular}

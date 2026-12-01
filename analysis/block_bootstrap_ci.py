@@ -20,7 +20,7 @@ import geopandas as gpd
 import numpy as np
 from sklearn.metrics import f1_score
 
-from results_analysis import RESULTS_DIR, GROUP_DIR, MODELS, load_class_names, load_sample_df
+from results_analysis import RESULTS_DIR, GROUP_DIR, MODELS, ENSEMBLES, load_class_names, load_sample_df
 
 N_BOOT = 2000
 SEED = 42
@@ -44,6 +44,7 @@ def block_ci(y_true: np.ndarray, y_pred: np.ndarray, blocks: np.ndarray, labels:
 
 def main() -> None:
     rng = np.random.default_rng(SEED)
+    rng_ens = np.random.default_rng(SEED + 1)  # separate stream, so the intervals of the five models do not change
     out: dict = {}
     for exp in BASE + TRANSFER + POOLED:
         df = load_sample_df(exp)
@@ -52,10 +53,10 @@ def main() -> None:
         y_true = df["y_true"].to_numpy()
         labels = sorted(np.unique(y_true)) if exp in TRANSFER else sorted(load_class_names(exp))
         out[exp] = {"n_test": len(df), "n_blocks": int(len(np.unique(blocks))), "models": {}}
-        for m in MODELS:
+        for m in MODELS + ENSEMBLES:
             y_pred = df[f"pred_{m}"].to_numpy()
             f1 = float(f1_score(y_true, y_pred, average="macro", labels=labels, zero_division=0))
-            ci = block_ci(y_true, y_pred, blocks, labels, rng)
+            ci = block_ci(y_true, y_pred, blocks, labels, rng_ens if m in ENSEMBLES else rng)
             out[exp]["models"][m] = {"macro_f1": f1, "ci95": ci}
             print(f"{exp:28s} {m:22s} F1={f1:.3f} CI=[{ci[0]:.3f}, {ci[1]:.3f}]")
     path = RESULTS_DIR / "block_bootstrap_ci.json"

@@ -1,0 +1,221 @@
+{
+  "base_cities": {
+    "Guatemala": {
+      "class_names": {
+        "0": "ADO",
+        "1": "CR",
+        "2": "M"
+      },
+      "n_test": 892,
+      "ranking": [
+        {
+          "macro_f1": 0.5426754124428542,
+          "accuracy": 0.8576233183856502,
+          "cohen_kappa": 0.36800410604302425,
+          "tss_macro": 0.3150808037654375,
+          "model": "HistGradientBoosting"
+        },
+        {
+          "macro_f1": 0.533909836359079,
+          "accuracy": 0.8116591928251121,
+          "cohen_kappa": 0.3347420758234928,
+          "tss_macro": 0.3840622234693431,
+          "model": "LogisticRegression"
+        },
+        {
+          "macro_f1": 0.5296133040948786,
+          "accuracy": 0.8408071748878924,
+          "cohen_kappa": 0.33162366102052654,
+          "tss_macro": 0.31519267530496003,
+          "model": "CatBoost"
+        },
+        {
+          "macro_f1": 0.5167310096848236,
+          "accuracy": 0.8026905829596412,
+          "cohen_kappa": 0.3446871034528819,
+          "tss_macro": 0.38260525313589927,
+          "model": "RandomForest"
+        },
+        {
+          "macro_f1": 0.5061598910638629,
+          "accuracy": 0.8408071748878924,
+          "cohen_kappa": 0.3595388582697072,
+          "tss_macro": 0.31417387453458684,
+          "model": "XGBoost"
+        }
+      ],
+      "majority_baseline": {
+        "macro_f1": 0.30972388955582236,
+        "accuracy": 0.8677130044843049,
+        "cohen_kappa": 0.0,
+        "tss_macro": 0.0
+      },
+      "unanimous_agreement": {
+        "n_test": 892,
+        "n_unanimous": 669,
+        "pct_unanimous": 75.0,
+        "n_unanimous_wrong": 57,
+        "pct_of_test_unanimous_wrong": 6.390134529147982,
+        "pct_of_unanimous_wrong": 8.520179372197308,
+        "confusion_pairs": {
+          "CR->M": 23,
+          "ADO->M": 16,
+          "M->CR": 12,
+          "M->ADO": 5,
+          "CR->ADO": 1
+        }
+      }
+    },
+    "San Jose": {
+      "class_names": {
+        "0": "CR",
+        "1": "M",
+        "2": "S"
+      },
+      "n_test": 1354,
+      "ranking": [
+        {
+          "macro_f1": 0.5751821906883371,
+          "accuracy": 0.8973412112259971,
+          "cohen_kappa": 0.35101826883952525,
+          "tss_macro": 0.4163894146986457,
+          "model": "CatBoost"
+        },
+        {
+          "macro_f1": 0.5617965748844511,
+          "accuracy": 0.896602658788774,
+          "cohen_kappa": 0.3797891623423788,
+          "tss_macro": 0.4694022448521624,
+          "model": "XGBoost"
+        },
+        {
+          "macro_f1": 0.5597976786708005,
+          "accuracy": 0.8545051698670606,
+          "cohen_kappa": 0.3197715043480479,
+          "tss_macro": 0.5175455288573189,
+          "model": "LogisticRegression"
+        },
+        {
+          "macro_f1": 0.5327554930324753,
+          "accuracy": 0.9150664697193501,
+          "cohen_kappa": 0.3763642407712241,
+          "tss_macro": 0.37430069811121974,
+          "model": "HistGradientBoosting"
+        },
+        {
+          "macro_f1": 0.5282712208730567,
+          "accuracy": 0.9062038404726735,
+          "cohen_kappa": 0.3049309409572468,
+          "tss_macro": 0.30223007989739453,
+          "model": "RandomForest"
+        }
+      ],
+      "majority_baseline": {
+        "macro_f1": 0.32147864882090504,
+        "accuracy": 0.931314623338257,
+        "cohen_kappa": 0.0,
+        "tss_macro": 0.0
+      },
+      "unanimous_agreement": {
+        "n_test": 1354,
+        "n_unanimous": 1085,
+        "pct_unanimous": 80.13293943870015,
+        "n_unanimous_wrong": 29,
+        "pct_of_test_unanimous_wrong": 2.1418020679468244,
+        "pct_of_unanimous_wrong": 2.672811059907834,
+        "confusion_pairs": {
+          "CR->M": 8,
+          "M->S": 7,
+          "S->M": 7,
+          "M->CR": 6,
+          "S->CR": 1
+        }
+      }
+    },
+    "Santo Domingo": {
+      "class_names": {
+        "0": "CR",
+        "1": "M"
+      },
+      "n_test": 225,
+      "ranking": [
+        {
+          "macro_f1": 0.8115532795711791,
+          "accuracy": 0.8444444444444444,
+          "cohen_kappa": 0.6235479707442995,
+          "tss_macro": 0.645359192558876,
+          "model": "CatBoost"
+        },
+        {
+          "macro_f1": 0.8042067576639069,
+          "accuracy": 0.8444444444444444,
+          "cohen_kappa": 0.6084232509571876,
+          "tss_macro": 0.6053829408272313,
+          "model": "HistGradientBoosting"
+        },
+        {
+          "macro_f1": 0.7953639140878245,
+          "accuracy": 0.8266666666666667,
+          "cohen_kappa": 0.5923344947735192,
+          "tss_macro": 0.6308133781911736,
+          "model": "RandomForest"
+        },
+        {
+          "macro_f1": 0.7860851758855221,
+          "accuracy": 0.8266666666666667,
+          "cohen_kappa": 0.5722641969290763,
+          "tss_macro": 0.580843063526618,
+          "model": "LogisticRegression"
+        },
+        {
+          "macro_f1": 0.7787092544023979,
+          "accuracy": 0.8133333333333334,
+          "cohen_kappa": 0.5589058999253174,
+          "tss_macro": 0.592420344349891,
+          "model": "XGBoost"
+        }
+      ],
+      "majority_baseline": {
+        "macro_f1": 0.42010309278350516,
+        "accuracy": 0.7244444444444444,
+        "cohen_kappa": 0.0,
+        "tss_macro": 0.0
+      },
+      "unanimous_agreement": {
+        "n_test": 225,
+        "n_unanimous": 183,
+        "pct_unanimous": 81.33333333333333,
+        "n_unanimous_wrong": 21,
+        "pct_of_test_unanimous_wrong": 9.333333333333334,
+        "pct_of_unanimous_wrong": 11.475409836065573,
+        "confusion_pairs": {
+          "M->CR": 11,
+          "CR->M": 10
+        }
+      }
+    }
+  },
+  "height_cohens_d": {
+    "Guatemala": {
+      "pair": [
+        "CR",
+        "M"
+      ],
+      "height": 1.1000567004350144
+    },
+    "Santo Domingo": {
+      "pair": [
+        "CR",
+        "M"
+      ],
+      "height": 1.3269100113445782
+    },
+    "San Jose": {
+      "pair": [
+        "S",
+        "M"
+      ],
+      "height": 0.06026546099373284
+    }
+  }
+}

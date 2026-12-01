@@ -1,29 +1,29 @@
 Experiment config: /home/miguel/Documents/Proyectos/SismicaUPM/StructuralSystemPaper/code/ml_structural_system_paper/experiments/loo_santo_domingo
 
 === Test Summary ===
-LogisticRegression   macro_f1=0.4190  acc=0.8469  kappa=0.6759  tss=0.3671
-RandomForest         macro_f1=0.4001  acc=0.8087  kappa=0.5949  tss=0.3210
-XGBoost              macro_f1=0.4312  acc=0.8749  kappa=0.7186  tss=0.3671
-CatBoost             macro_f1=0.3945  acc=0.7963  kappa=0.5516  tss=0.2803
-HistGradientBoosting macro_f1=0.4176  acc=0.8428  kappa=0.6678  tss=0.3627
+LogisticRegression   macro_f1=0.3595  acc=0.7198  kappa=0.4712  tss=0.2865
+RandomForest         macro_f1=0.3928  acc=0.7911  kappa=0.5611  tss=0.3027
+XGBoost              macro_f1=0.4134  acc=0.8325  kappa=0.6528  tss=0.3613
+CatBoost             macro_f1=0.3927  acc=0.7932  kappa=0.5502  tss=0.2847
+HistGradientBoosting macro_f1=0.4167  acc=0.8376  kappa=0.6541  tss=0.3497
 
 === Assessment Summary ===
-Inter-model agreement  Fleiss' Kappa=0.7064  95% CI=[0.6760, 0.7347]  contested=0.3%
-Soft ensemble          macro_f1=0.4209  (5 models)
+Inter-model agreement  Fleiss' Kappa=0.6561  95% CI=[0.6286, 0.6870]  contested=0.5%
+Soft ensemble          macro_f1=0.4174  (5 models)
 
 === Feature Importance (consensus across models) ===
-   1. code_quality                         mean rank=4.0
-   2. polsby_popper                        mean rank=9.2
-   3. slenderness_bbox                     mean rank=9.6
-   4. ASCE7_parallelityAngle               mean rank=10.4
-   5. NTC23_holeRatio                      mean rank=11.4
-   6. relativePosition_lateral             mean rank=11.6
-   7. GNDTII_beta2_setbackRatio            mean rank=12.0
-   8. slenderness_inertia                  mean rank=12.4
-   9. GNDTII_beta1_mainShapeSlenderness    mean rank=12.4
-  10. ASCE7_setbackRatio                   mean rank=12.6
-  11. roof_material_metallic               mean rank=12.8
-  12. EC8_radiusRatio                      mean rank=13.0
-  13. roof_material_dark_shadow            mean rank=13.2
-  14. convex_hull_irregularity             mean rank=13.6
-  15. contact_angularAcc                   mean rank=14.4
+   1. convex_hull_irregularity             mean rank=6.2
+   2. ASCE7_parallelityAngle               mean rank=6.8
+   3. height                               mean rank=9.0
+   4. code_quality                         mean rank=10.2
+   5. slenderness_bbox                     mean rank=11.8
+   6. polsby_popper                        mean rank=11.8
+   7. ASCE7_setbackRatio                   mean rank=12.0
+   8. EC8_radiusRatio                      mean rank=12.2
+   9. relativePosition_corner              mean rank=12.6
+  10. contact_confinementRatio             mean rank=12.8
+  11. relativePosition_lateral             mean rank=13.2
+  12. EC8_eccentricityRatio                mean rank=13.4
+  13. roof_material_metallic               mean rank=14.2
+  14. relativePosition_isolated            mean rank=14.4
+  15. GNDTII_beta6_setbackSlenderness      mean rank=15.4

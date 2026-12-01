@@ -1,29 +1,29 @@
 Experiment config: /home/miguel/Documents/Proyectos/SismicaUPM/StructuralSystemPaper/code/ml_structural_system_paper/experiments/loo_guatemala
 
 === Test Summary ===
-LogisticRegression   macro_f1=0.7200  acc=0.9202  kappa=0.4472  tss=0.3360
-RandomForest         macro_f1=0.7287  acc=0.9086  kappa=0.4588  tss=0.4037
-XGBoost              macro_f1=0.7031  acc=0.9115  kappa=0.4117  tss=0.3225
-CatBoost             macro_f1=0.6984  acc=0.9128  kappa=0.4039  tss=0.3075
-HistGradientBoosting macro_f1=0.6990  acc=0.9086  kappa=0.4028  tss=0.3211
+LogisticRegression   macro_f1=0.7384  acc=0.9166  kappa=0.4796  tss=0.3999
+RandomForest         macro_f1=0.7157  acc=0.9142  kappa=0.4362  tss=0.3457
+XGBoost              macro_f1=0.7015  acc=0.9133  kappa=0.4098  tss=0.3135
+CatBoost             macro_f1=0.7085  acc=0.9155  kappa=0.4237  tss=0.3234
+HistGradientBoosting macro_f1=0.7012  acc=0.9108  kappa=0.4079  tss=0.3199
 
 === Assessment Summary ===
-Inter-model agreement  Fleiss' Kappa=0.7211  95% CI=[0.6846, 0.7502]  contested=0.0%
-Soft ensemble          macro_f1=0.7101  (5 models)
+Inter-model agreement  Fleiss' Kappa=0.7227  95% CI=[0.6877, 0.7537]  contested=0.0%
+Soft ensemble          macro_f1=0.7127  (5 models)
 
 === Feature Importance (consensus across models) ===
-   1. height                               mean rank=1.4
-   2. GNDTII_beta4_eccentricityRatio       mean rank=5.8
-   3. EC8_eccentricityRatio                mean rank=10.4
-   4. contact_force                        mean rank=10.8
-   5. contact_angularAcc                   mean rank=10.8
-   6. EC8_compactness                      mean rank=11.0
-   7. contact_confinementRatio             mean rank=11.2
-   8. polsby_popper                        mean rank=11.6
-   9. GNDTII_beta2_setbackRatio            mean rank=12.6
-  10. GNDTII_beta1_mainShapeSlenderness    mean rank=12.8
-  11. ASCE7_parallelityAngle               mean rank=13.0
-  12. ASCE7_setbackRatio                   mean rank=13.6
-  13. relativePosition_isolated            mean rank=14.2
-  14. roof_material_metallic               mean rank=14.2
-  15. contact_angle                        mean rank=14.6
+   1. height                               mean rank=1.6
+   2. relativePosition_corner              mean rank=10.2
+   3. contact_angle                        mean rank=10.4
+   4. ASCE7_parallelityAngle               mean rank=10.4
+   5. contact_angularAcc                   mean rank=10.4
+   6. roof_material_metallic               mean rank=10.8
+   7. GNDTII_beta4_eccentricityRatio       mean rank=11.2
+   8. contact_force                        mean rank=11.4
+   9. ASCE7_setbackRatio                   mean rank=11.4
+  10. convex_hull_irregularity             mean rank=11.6
+  11. EC8_compactness                      mean rank=12.6
+  12. slenderness_inertia                  mean rank=12.8
+  13. ASCE7_holeRatio                      mean rank=13.0
+  14. polsby_popper                        mean rank=13.4
+  15. relativePosition_isolated            mean rank=13.4

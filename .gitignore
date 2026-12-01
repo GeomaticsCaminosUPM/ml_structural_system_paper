@@ -34,6 +34,15 @@ experiments/*/preprocessed_splits/*
 !experiments/*/preprocessed_splits/label_encoder.pkl
 !experiments/*/preprocessed_splits/preprocessing.json
 
+# Extra analyses that are not in the paper (python reproduce_paper.py extra): the class-set variants and
+# their trained models. Their small summaries stay in results/.
+experiments/*_2class/
+experiments/*_3class/
+
+# Figures and tables of the GBA-only repetition. Table 5 only reads its JSON files.
+results_gba_only/figures/
+results_gba_only/tables/
+
 # >>> Outputs over 30 MB, listed by reproduce_paper.py after each run (do not edit)
 # <<<
 

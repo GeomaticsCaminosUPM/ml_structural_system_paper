@@ -1,9 +1,9 @@
               precision    recall  f1-score   support
 
-     ADO (0)       0.86      0.20      0.32        30
-      CR (1)       0.50      0.56      0.53        88
-       M (2)       0.92      0.94      0.93       774
+     ADO (0)       0.90      0.30      0.45        30
+      CR (1)       0.59      0.43      0.50        88
+       M (2)       0.91      0.97      0.94       774
 
-    accuracy                           0.87       892
-   macro avg       0.76      0.56      0.59       892
-weighted avg       0.88      0.87      0.87       892
+    accuracy                           0.89       892
+   macro avg       0.80      0.57      0.63       892
+weighted avg       0.88      0.89      0.88       892

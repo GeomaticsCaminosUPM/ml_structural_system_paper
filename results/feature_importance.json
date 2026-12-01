@@ -1,26 +1,26 @@
 {
   "Guatemala": {
-    "EC8_eccentricityRatio": 6.8,
-    "roof_material_dark_shadow": 7.8,
-    "ASCE7_parallelityAngle": 7.8,
-    "GNDTII_beta1_mainShapeSlenderness": 9.6,
-    "slenderness_bbox": 11.4,
-    "height": 12.0
+    "height": 8.2,
+    "code_quality": 8.4,
+    "slenderness_bbox": 10.2,
+    "convex_hull_irregularity": 10.6,
+    "roof_material_dark_shadow": 10.8,
+    "roof_material_metallic": 11.0
   },
   "San Jose": {
-    "height": 7.0,
-    "ASCE7_parallelityAngle": 10.8,
-    "polsby_popper": 10.8,
-    "slenderness_bbox": 11.0,
-    "relativePosition_lateral": 11.0,
-    "convex_hull_irregularity": 11.2
+    "height": 1.2,
+    "slenderness_bbox": 9.6,
+    "contact_confinementRatio": 9.6,
+    "relativePosition_corner": 10.0,
+    "ASCE7_parallelityAngle": 11.0,
+    "convex_hull_irregularity": 11.4
   },
   "Santo Domingo": {
-    "height": 1.0,
-    "roof_material_bright_concrete": 8.2,
-    "GNDTII_beta4_eccentricityRatio": 9.4,
-    "ASCE7_parallelityAngle": 9.8,
-    "polsby_popper": 10.0,
-    "contact_angularAcc": 10.2
+    "height": 6.0,
+    "ASCE7_parallelityAngle": 6.6,
+    "polsby_popper": 9.2,
+    "GNDTII_beta6_setbackSlenderness": 9.4,
+    "roof_material_bright_concrete": 10.8,
+    "GNDTII_beta1_mainShapeSlenderness": 11.0
   }
 }

@@ -246,7 +246,7 @@ def _load(name: str) -> dict | None:
 
 
 def paper_tables() -> dict[str, pd.DataFrame]:
-    """Tables 2 to 4 as DataFrames, from the JSON files of the results step (empty if missing)."""
+    """Tables 2 and 3 as DataFrames, from the JSON files of the results step (empty if missing)."""
     res, boot, pcm = _load("results_analysis"), _load("block_bootstrap_ci"), _load("present_class_metrics")
     if not (res and boot and pcm):
         return {}
@@ -266,8 +266,4 @@ def paper_tables() -> dict[str, pd.DataFrame]:
                      "Macro F1": best["macro_f1"], "CI low": ci[0], "CI high": ci[1],
                      "Delta F1": t["delta_f1"]["delta"], "Kappa": best["cohen_kappa"], "TSS": best["tss_macro"]})
     table3 = pd.DataFrame(rows).round(2)
-    table4 = pd.DataFrame({city: {m: v["macro_f1"] for m, v in d["models"].items()}
-                           for city, d in pcm["pooled_per_city"].items()})
-    table4.insert(0, "All", {m: boot["all_cities"]["models"][m]["macro_f1"] for m in table4.index})
-    return {"Table 2: base-city models": table2, "Table 3: transfer": table3,
-            "Table 4: three-city model (macro F1 per city)": table4.round(2)}
+    return {"Table 2: base-city models": table2, "Table 3: transfer": table3}

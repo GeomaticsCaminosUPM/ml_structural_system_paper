@@ -1,0 +1,67 @@
+{
+  "Guatemala": {
+    "model": "RandomForest",
+    "macro_f1": 0.5810924725716948,
+    "ci95": [
+      0.47303469181579744,
+      0.6655971768895165
+    ],
+    "delta_f1": -0.01859893903194254,
+    "cohen_kappa": 0.3873345644813788,
+    "tss_macro": 0.3346287802283685,
+    "majority": {
+      "macro_f1": 0.3104017611447441,
+      "cohen_kappa": 0.0,
+      "tss_macro": 0.0
+    },
+    "shared_classes": [
+      "ADO",
+      "CR",
+      "M"
+    ],
+    "n_test": 971
+  },
+  "San Jose": {
+    "model": "XGBoost",
+    "macro_f1": 0.6847641183936516,
+    "ci95": [
+      0.6134318970364588,
+      0.7483469483812516
+    ],
+    "delta_f1": -0.017411187784813098,
+    "cohen_kappa": 0.5198382543257296,
+    "tss_macro": 0.4778489995453288,
+    "majority": {
+      "macro_f1": 0.32147864882090504,
+      "cohen_kappa": 0.0,
+      "tss_macro": 0.0
+    },
+    "shared_classes": [
+      "CR",
+      "M",
+      "S"
+    ],
+    "n_test": 1354
+  },
+  "Santo Domingo": {
+    "model": "XGBoost",
+    "macro_f1": 0.9515422718897317,
+    "ci95": [
+      0.9203174861664415,
+      0.9806077079107506
+    ],
+    "delta_f1": -0.001998921585387059,
+    "cohen_kappa": 0.9031980496199628,
+    "tss_macro": 0.9347912131407083,
+    "majority": {
+      "macro_f1": 0.42010309278350516,
+      "cohen_kappa": 0.0,
+      "tss_macro": 0.0
+    },
+    "shared_classes": [
+      "CR",
+      "M"
+    ],
+    "n_test": 225
+  }
+}

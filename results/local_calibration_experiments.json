@@ -1,0 +1,101 @@
+{
+  "guatemala": {
+    "baseline_brier": 0.2363915051171981,
+    "raw": 26.131264320123382,
+    "source val": 27.641213385618514,
+    "50 local vs training shares": 17.11849525374422,
+    "50 local vs local shares": 18.81038607658774,
+    "100 local vs training shares": 21.087950578624827,
+    "100 local vs local shares": 21.92557222174189,
+    "300 local vs training shares": 26.736629499926472,
+    "300 local vs local shares": 26.776933672766106
+  },
+  "san_jose": {
+    "baseline_brier": 0.13058051804479537,
+    "raw": 22.53525051341503,
+    "source val": 36.320571200888075,
+    "50 local vs training shares": 10.877754550476421,
+    "50 local vs local shares": 12.999972671586047,
+    "100 local vs training shares": 22.51540494192062,
+    "100 local vs local shares": 23.18490075344993,
+    "300 local vs training shares": 33.94012368939702,
+    "300 local vs local shares": 34.41232900769671
+  },
+  "santo_domingo": {
+    "baseline_brier": 0.4034686434394128,
+    "raw": 86.0090024235975,
+    "source val": 86.20855333126781,
+    "50 local vs training shares": 84.07565893658077,
+    "50 local vs local shares": 84.38273156579424,
+    "100 local vs training shares": 83.76341028412932,
+    "100 local vs local shares": 84.39073799655398,
+    "300 local vs training shares": 84.4450135232191,
+    "300 local vs local shares": 84.81564363920256
+  },
+  "loo_guatemala": {
+    "baseline_brier": 0.19375092805627359,
+    "raw": 28.770117317778855,
+    "source val": 28.99170661181677,
+    "50 local vs training shares": 27.60804707978366,
+    "50 local vs local shares": 28.281210674466436,
+    "100 local vs training shares": 28.177099176883743,
+    "100 local vs local shares": 28.000618652186034,
+    "300 local vs training shares": 29.855967102381413,
+    "300 local vs local shares": 29.495698164036746
+  },
+  "loo_san_jose": {
+    "baseline_brier": 0.11356586771996245,
+    "raw": -107.76315017502918,
+    "source val": -271.5862621821219,
+    "50 local vs training shares": 40.86792511253621,
+    "50 local vs local shares": 23.51210410662828,
+    "100 local vs training shares": 46.05506099216759,
+    "100 local vs local shares": 28.23593098188981,
+    "300 local vs training shares": 49.68424387503218,
+    "300 local vs local shares": 32.548591711430795
+  },
+  "loo_santo_domingo": {
+    "baseline_brier": 0.5436594504796526,
+    "raw": 51.14541994344428,
+    "source val": 63.15121060995317,
+    "50 local vs training shares": 59.15789243514294,
+    "50 local vs local shares": 50.14845546282979,
+    "100 local vs training shares": 62.73804379050972,
+    "100 local vs local shares": 53.913878435256905,
+    "300 local vs training shares": 63.39286467003141,
+    "300 local vs local shares": 54.96140315711186
+  },
+  "zona1_to_zona10": {
+    "baseline_brier": 0.20302524724352516,
+    "raw": -10.522635312051666,
+    "source val": 1.076607139604313,
+    "50 local vs training shares": 26.594468910626517,
+    "50 local vs local shares": 21.925151976098245,
+    "100 local vs training shares": 28.57896763355515,
+    "100 local vs local shares": 23.86076919921531,
+    "300 local vs training shares": 29.647121283594874,
+    "300 local vs local shares": 24.164594166216848
+  },
+  "mata_redonda_to_san_jose_sample": {
+    "baseline_brier": 0.07499994930508723,
+    "raw": 22.720902482069572,
+    "source val": -65.82560117502858,
+    "50 local vs training shares": 17.884215438904928,
+    "50 local vs local shares": 20.687819648189837,
+    "100 local vs training shares": 18.684896635028526,
+    "100 local vs local shares": 18.792607231342817,
+    "300 local vs training shares": 23.89640658530638,
+    "300 local vs local shares": 24.02873071258837
+  },
+  "ensanche_quisquella_to_santo_domingo_center": {
+    "baseline_brier": 0.4497679578853666,
+    "raw": 69.83656068344423,
+    "source val": 66.32919505690317,
+    "50 local vs training shares": 75.11103553097132,
+    "50 local vs local shares": 75.6089544169171,
+    "100 local vs training shares": 75.26831523724456,
+    "100 local vs local shares": 75.43751619849982,
+    "300 local vs training shares": 75.7386096510145,
+    "300 local vs local shares": 76.31011233918694
+  }
+}

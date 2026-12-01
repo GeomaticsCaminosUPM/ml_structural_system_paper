@@ -1,0 +1,17 @@
+\begin{tabular}{lrrrrr}
+\toprule
+ & Flagged & \multicolumn{2}{c}{Error rate} & Errors & Errors per \\
+\cmidrule(lr){3-4}
+Transfer & buildings & Flagged & Others & found & building \\
+\midrule
+\multicolumn{6}{l}{\textit{Leave-one-city-out (trained on the other two cities)}} \\
+Guatemala City & 1.7\% & 47\% & 8\% & 10\% & 5.5$\times$ \\
+San Jos\'e & 20.3\% & 58\% & 15\% & 50\% & 2.5$\times$ \\
+Santo Domingo & 14.1\% & 34\% & 13\% & 30\% & 2.1$\times$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Single-district survey $\to$ larger-area survey, same city}} \\
+Guatemala City & 50.7\% & 56\% & 41\% & 58\% & 1.2$\times$ \\
+San Jos\'e & 7.2\% & 46\% & 4\% & 45\% & 6.3$\times$ \\
+Santo Domingo & 1.4\% & 33\% & 9\% & 5\% & 3.7$\times$ \\
+\bottomrule
+\end{tabular}

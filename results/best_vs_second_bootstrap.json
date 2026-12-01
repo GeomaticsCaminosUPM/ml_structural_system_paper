@@ -1,31 +1,31 @@
 {
   "guatemala": {
-    "best": "CatBoost",
-    "second": "HistGradientBoosting",
-    "diff": 0.0041810855235678845,
+    "best": "HistGradientBoosting",
+    "second": "CatBoost",
+    "diff": 0.00017724065367441533,
     "ci95": [
-      -0.04688867666152616,
-      0.055996447658671324
+      -0.0830423593401511,
+      0.07186380325852504
     ],
     "includes_zero": true
   },
   "san_jose": {
-    "best": "CatBoost",
-    "second": "XGBoost",
-    "diff": 0.020436485073262234,
+    "best": "RandomForest",
+    "second": "CatBoost",
+    "diff": 0.03654343620663092,
     "ci95": [
-      -0.0264847494001744,
-      0.06642923948748292
+      -0.03167189808727665,
+      0.1076467997209028
     ],
     "includes_zero": true
   },
   "santo_domingo": {
-    "best": "RandomForest",
-    "second": "XGBoost",
-    "diff": 0.009243842195801322,
+    "best": "LogisticRegression",
+    "second": "RandomForest",
+    "diff": 0.008131643785677767,
     "ci95": [
-      -0.02599459585372673,
-      0.03908425471622026
+      -0.03088445063756829,
+      0.042640846070128524
     ],
     "includes_zero": true
   }

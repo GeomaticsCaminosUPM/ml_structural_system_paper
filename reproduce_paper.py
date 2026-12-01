@@ -4,6 +4,7 @@
     python reproduce_paper.py figures tables                 # only some steps
     python reproduce_paper.py experiments --experiments santo_domingo
     python reproduce_paper.py --resume                       # continue an interrupted run
+    python reproduce_paper.py extra                          # extra analyses, not in the paper
 
 Steps, in order:
 
@@ -11,8 +12,14 @@ Steps, in order:
     learning_curve  learning curve of XGBoost in each city (Section 5.2)
     results         every number in the tables and text -> results/*.json
     figures         Figures 1-7 -> figures/*.jpg
-    tables          Tables 1-4 -> results/tables/*.tex
+    tables          Tables 1-6 -> results/tables/*.tex
     map             data of the interactive map -> docs/map/data/
+    extra           analyses that are not in the paper (not part of the default run, several hours):
+                    the 12 two-class and three-class variants (extra_experiments.py), their comparison
+                    (analysis/class_set_experiments.py) and the quality of the class probabilities
+                    (analysis/probability_experiments.py) and prior (label) shift corrections of them
+                    (analysis/label_shift_experiments.py) and recalibration of the paper's probabilities with
+                    a few labeled target buildings (analysis/local_calibration_experiments.py). Needs the experiments step first.
 
 The experiments and learning_curve steps first delete what an earlier run left
 (splits, trained models, reports), so models are always trained from scratch.
@@ -26,6 +33,7 @@ Trained models, test splits, reports, results and figures are tracked by git
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -51,7 +59,9 @@ OUTPUTS = ["splits", "preprocessed_splits", "trained_models", "report", "mlflow.
 
 def run(cmd: list[str], cwd: Path) -> None:
     print("$", " ".join(cmd), flush=True)
-    subprocess.run(cmd, cwd=cwd, check=True)
+    # A notebook kernel sets MPLBACKEND to its inline backend, which the pinned environment does not have.
+    env = {**os.environ, "MPLBACKEND": "Agg"}
+    subprocess.run(cmd, cwd=cwd, check=True, env=env)
 
 
 def python(script: str, cwd: Path) -> None:
@@ -104,9 +114,11 @@ def results() -> None:
                    "results_analysis.py",          # Table 2, shared errors, Cohen's d (Section 5.1)
                    "best_vs_second_bootstrap.py",  # best vs second model per city (Section 5.1)
                    "learning_curve_stats.py",      # learning-curve numbers (Section 5.2)
-                   "present_class_metrics.py",     # Tables 3 and 4, Delta F1 (Sections 5.3, 5.4)
-                   "block_bootstrap_ci.py",        # 95% confidence intervals of Tables 2-4
+                   "present_class_metrics.py",     # Table 3, Delta F1 (Section 5.3)
+                   "block_bootstrap_ci.py",        # 95% confidence intervals of Tables 2 and 3
+                   "pooled_city_rows.py",          # three-city model rows of Table 3 (Section 5.3)
                    "disagreement_check.py",        # model disagreement (Section 5.3)
+                   "uncertainty_flags.py",         # the same test for rules based on the probabilities (extra, not in the paper)
                    "feature_importance.py",        # feature ranking (Section 5.5)
                    "ablation_bootstrap.py"]:       # attribute ablation (Section 5.5)
         python(script, ANALYSIS)
@@ -147,13 +159,26 @@ def map_data() -> None:
     python("map_data.py", ANALYSIS)  # buildings, predictions and scores shown by docs/map/
 
 
-STEPS = ["experiments", "learning_curve", "results", "figures", "tables", "map"]
+def extra() -> None:
+    """Class-set variants and probability analysis. Reuses the experiments step's trained models for the latter."""
+    import extra_experiments
+    extra_experiments.make()
+    names = extra_experiments.names()
+    experiments(names, resume=True)
+    python("class_set_experiments.py", ANALYSIS)
+    python("probability_experiments.py", ANALYSIS)
+    python("label_shift_experiments.py", ANALYSIS)
+    python("local_calibration_experiments.py", ANALYSIS)
+
+
+STEPS = ["experiments", "learning_curve", "results", "figures", "tables", "map", "extra"]
+DEFAULT_STEPS = [s for s in STEPS if s != "extra"]
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("steps", nargs="*", metavar="step",
-                        help=f"steps to run, in order (default: all). Any of {', '.join(STEPS)}")
+                        help=f"steps to run, in order (default: all but extra). Any of {', '.join(STEPS)}")
     parser.add_argument("--experiments", nargs="+", choices=ALL_EXPERIMENTS, default=ALL_EXPERIMENTS,
                         metavar="name", help="experiments to run in the experiments step (default: all 13)")
     parser.add_argument("--resume", action="store_true",
@@ -162,14 +187,14 @@ def main() -> None:
     unknown = [s for s in args.steps if s not in STEPS]
     if unknown:
         parser.error(f"unknown step(s) {unknown}. Choose from {STEPS}")
-    args.steps = args.steps or STEPS
+    args.steps = args.steps or DEFAULT_STEPS
     for step in [s for s in STEPS if s in args.steps]:
         if step == "experiments":
             experiments([e for e in ALL_EXPERIMENTS if e in args.experiments], args.resume)
         elif step == "learning_curve":
             learning_curve(args.resume)
         else:
-            {"results": results, "figures": figures, "tables": tables, "map": map_data}[step]()
+            {"results": results, "figures": figures, "tables": tables, "map": map_data, "extra": extra}[step]()
     ignore_large_outputs()
 
 

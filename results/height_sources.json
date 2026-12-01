@@ -1,0 +1,20 @@
+{
+  "note": "Labeled buildings by height source (drone, else surveyed floors x 3 m, else GlobalBuildingAtlas), counted when analysis/set_heights.py was run on the authors' unaltered data. Only buildings of the four classes of Table 1 are counted (20 labeled buildings of Zona 10 with class I are excluded).",
+  "counts": {
+    "Guatemala": {
+      "drone": 0,
+      "stories": 238,
+      "atlas": 4442
+    },
+    "San Jose": {
+      "drone": 0,
+      "stories": 6984,
+      "atlas": 12
+    },
+    "Santo Domingo": {
+      "drone": 734,
+      "stories": 230,
+      "atlas": 5
+    }
+  }
+}

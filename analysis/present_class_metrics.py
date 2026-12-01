@@ -1,5 +1,4 @@
-"""Transfer (Table tab:transfer) and pooled per-city (Table tab:pooled)
-metrics.
+"""Transfer and pooled per-city metrics (Table tab:transfer, Section 5.3).
 
 Macro F1 is averaged over the classes with at least one building in each
 test set; a prediction of a class absent from that test set still counts as
@@ -128,7 +127,7 @@ def main() -> None:
         for m, v in out.items():
             print(f"   {m:22s} f1={v['macro_f1']:.3f}")
 
-    # Pooled vs city-specific models on the classes the two share (Section 5.4).
+    # Pooled vs city-specific models on the classes the two share (Section 5.3).
     print("\n=== Pooled model, per-city macro F1 on the classes shared with the city-specific model ===")
     report["pooled_shared_with_city"] = {}
     for raw, label in POOLED_CITY.items():
