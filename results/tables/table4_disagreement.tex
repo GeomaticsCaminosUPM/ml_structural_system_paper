@@ -2,7 +2,12 @@
 \toprule
  & Flagged & \multicolumn{2}{c}{Error rate} & Errors & Errors per \\
 \cmidrule(lr){3-4}
-Transfer & buildings & Flagged & Others & found & building \\
+Setting & buildings & Flagged & Others & found & building \\
+\midrule
+\multicolumn{6}{l}{\textit{Within-city (trained and tested in the same city)}} \\
+Guatemala City & 6.8\% & 39\% & 11\% & 21\% & 3.1$\times$ \\
+San Jos\'e & 5.8\% & 42\% & 3\% & 45\% & 7.6$\times$ \\
+Santo Domingo & 4.9\% & 73\% & 1\% & 73\% & 14.9$\times$ \\
 \midrule
 \multicolumn{6}{l}{\textit{Leave-one-city-out (trained on the other two cities)}} \\
 Guatemala City & 1.7\% & 47\% & 8\% & 10\% & 5.5$\times$ \\

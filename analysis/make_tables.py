@@ -118,52 +118,51 @@ def table3() -> None:
     if pcm is None or boot is None:
         print("Table 3 skipped: run the results step first")
         return
-    lines = [r"\begin{tabular}{llrrrrr}", r"\toprule",
-             r" & & \multicolumn{2}{c}{Macro F1} & & & \\", r"\cmidrule(lr){3-4}",
-             r"Transfer & Best model & Value & 95\% CI & $\Delta$F1 & $\kappa$ & TSS \\", r"\midrule"]
-    for title, experiments in [(r"Leave-one-city-out (trained on the other two cities)", LOO),
-                               (r"Single-district survey $\to$ larger-area survey, same city", DISTRICT)]:
-        if experiments is DISTRICT:
-            lines.append(r"\midrule")
-        lines.append(rf"\multicolumn{{7}}{{l}}{{\textit{{{title}}}}} \\")
-        for city, exp in experiments.items():
-            t = pcm["transfer"][exp]
-            best = t["ranking"][0]
-            m = best["model"]
-            lines.append(f"{CITY_NAMES[city]} & {MODEL_NAMES[m]} & {f2(best['macro_f1'])} & "
-                         f"{ci(boot[exp]['models'][m]['ci95'])} & {signed(t['delta_f1']['delta'])} & "
-                         f"{f2(best['cohen_kappa'])} & {f2(best['tss_macro'])} \\\\")
-            maj = t["majority_baseline"]
-            lines.append(emph_row(["", "Majority baseline", f2(maj["macro_f1"]), "--", "--",
-                                   f2(maj["cohen_kappa"]), f2(maj["tss_macro"])]))
     pooled = load("pooled_city_rows")
+    lines = [r"\begin{tabular}{llrrrrrr}", r"\toprule",
+             r" & & \multicolumn{2}{c}{Macro F1} & & & & \\", r"\cmidrule(lr){3-4}",
+             r"Transfer & Best model & Value & 95\% CI & Majority & $\Delta$F1 & $\kappa$ & TSS \\", r"\midrule"]
+    blocks = [(r"Leave-one-city-out (trained on the other two cities)", LOO),
+              (r"Single-district survey $\to$ larger-area survey, same city", DISTRICT)]
     if pooled is not None:
-        lines += [r"\midrule", r"\multicolumn{7}{l}{\textit{Trained on the combined data of the three cities}} \\"]
+        blocks.append((r"Trained on the combined data of the three cities", None))
+    for k, (title, experiments) in enumerate(blocks):
+        if k:
+            lines.append(r"\midrule")
+        lines.append(rf"\multicolumn{{8}}{{l}}{{\textit{{{title}}}}} \\")
         for city, label in CITY_NAMES.items():
-            r = pooled[{"Guatemala": "Guatemala", "San Jose": "San Jose", "Santo Domingo": "Santo Domingo"}[city]]
-            lines.append(f"{label} & {MODEL_NAMES[r['model']]} & {f2(r['macro_f1'])} & {ci(r['ci95'])} & "
-                         f"{signed(r['delta_f1'])} & {f2(r['cohen_kappa'])} & {f2(r['tss_macro'])} \\\\")
-            maj = r["majority"]
-            lines.append(emph_row(["", "Majority baseline", f2(maj["macro_f1"]), "--", "--",
-                                   f2(maj["cohen_kappa"]), f2(maj["tss_macro"])]))
+            if experiments is None:
+                r = pooled[city]
+                row = (r["model"], r["macro_f1"], r["ci95"], r["majority"]["macro_f1"], r["delta_f1"],
+                       r["cohen_kappa"], r["tss_macro"])
+            else:
+                t = pcm["transfer"][experiments[city]]
+                best = t["ranking"][0]
+                row = (best["model"], best["macro_f1"], boot[experiments[city]]["models"][best["model"]]["ci95"],
+                       t["majority_baseline"]["macro_f1"], t["delta_f1"]["delta"], best["cohen_kappa"],
+                       best["tss_macro"])
+            m, f1, interval, maj, delta, kappa, tss = row
+            lines.append(f"{label} & {MODEL_NAMES[m]} & {f2(f1)} & {ci(interval)} & {f2(maj)} & {signed(delta)} & "
+                         f"{f2(kappa)} & {f2(tss)} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     write("table3_transfer", lines)
 
 
 def table4() -> None:
-    """Disagreement among the five models as an error detector in the transfer settings."""
+    """Disagreement among the five models as an error detector, within-city and in the transfer settings."""
     dis = load("disagreement_check")
-    if dis is None or any("lift_two_differ" not in dis.get(e, {}) for e in [*LOO.values(), *DISTRICT.values()]):
+    if dis is None or any("lift_two_differ" not in dis.get(e, {}) for e in [*BASE_EXP.values(), *LOO.values(), *DISTRICT.values()]):
         print("Table 4 skipped: run the results step first")
         return
     pct = lambda v, d=0: rf"{100 * v:.{d}f}\%"
     lines = [r"\begin{tabular}{lrrrrr}", r"\toprule",
              r" & Flagged & \multicolumn{2}{c}{Error rate} & Errors & Errors per \\",
              r"\cmidrule(lr){3-4}",
-             r"Transfer & buildings & Flagged & Others & found & building \\", r"\midrule"]
-    for title, experiments in [("Leave-one-city-out (trained on the other two cities)", LOO),
-                               (r"Single-district survey $\to$ larger-area survey, same city", DISTRICT)]:
-        if experiments is DISTRICT:
+             r"Setting & buildings & Flagged & Others & found & building \\", r"\midrule"]
+    for k, (title, experiments) in enumerate([("Within-city (trained and tested in the same city)", BASE_EXP),
+                                              ("Leave-one-city-out (trained on the other two cities)", LOO),
+                                              (r"Single-district survey $\to$ larger-area survey, same city", DISTRICT)]):
+        if k:
             lines.append(r"\midrule")
         lines.append(rf"\multicolumn{{6}}{{l}}{{\textit{{{title}}}}} \\")
         for city, exp in experiments.items():
