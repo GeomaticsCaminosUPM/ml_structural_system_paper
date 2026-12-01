@@ -1597,7 +1597,7 @@ wheels = [
 [[package]]
 name = "ml-structural-system"
 version = "0.1.0"
-source = { editable = "../../../code/ml_structural_system" }
+source = { git = "https://github.com/GeomaticsCaminosUPM/ml_structural_system?rev=85165453786e0703eaf89409dea65f02002b6839#85165453786e0703eaf89409dea65f02002b6839" }
 dependencies = [
     { name = "catboost" },
     { name = "footprint-attributes" },
@@ -1614,34 +1614,6 @@ dependencies = [
     { name = "shap" },
     { name = "tqdm" },
     { name = "xgboost" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "catboost", specifier = ">=1.2.7" },
-    { name = "folium", marker = "extra == 'sanity'", specifier = ">=0.17" },
-    { name = "footprint-attributes", git = "https://github.com/GeomaticsCaminosUPM/footprint_attributes?rev=v1.1.1" },
-    { name = "geopandas", specifier = ">=1.0" },
-    { name = "imbalanced-learn", specifier = ">=0.13" },
-    { name = "joblib", specifier = ">=1.4" },
-    { name = "matplotlib", specifier = ">=3.9" },
-    { name = "mlflow", specifier = ">=2.17" },
-    { name = "numpy", specifier = ">=2.0" },
-    { name = "pandas", specifier = ">=2.2" },
-    { name = "pyyaml", specifier = ">=6.0" },
-    { name = "scikit-learn", specifier = ">=1.8" },
-    { name = "scipy", specifier = ">=1.13" },
-    { name = "shap", specifier = ">=0.46" },
-    { name = "tqdm", specifier = ">=4.66" },
-    { name = "xgboost", specifier = ">=2.1" },
-]
-provides-extras = ["sanity"]
-
-[package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = ">=8" }]
-docs = [
-    { name = "mkdocs-material", specifier = ">=9.5" },
-    { name = "mkdocstrings", extras = ["python"], specifier = ">=0.26" },
 ]
 
 [[package]]
@@ -1679,7 +1651,7 @@ requires-dist = [
     { name = "imbalanced-learn", specifier = "==0.14.2" },
     { name = "joblib", specifier = "==1.5.3" },
     { name = "matplotlib", specifier = "==3.11.0" },
-    { name = "ml-structural-system", editable = "../../../code/ml_structural_system" },
+    { name = "ml-structural-system", git = "https://github.com/GeomaticsCaminosUPM/ml_structural_system?rev=85165453786e0703eaf89409dea65f02002b6839" },
     { name = "mlflow", specifier = "==3.14.0" },
     { name = "numpy", specifier = "==2.2.6" },
     { name = "pandas", specifier = "==2.3.3" },

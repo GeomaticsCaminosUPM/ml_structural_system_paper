@@ -1,4 +1,4 @@
-Experiment config: /home/miguel/Documents/Proyectos/SismicaUPM/StructuralSystemPaper/code/ml_structural_system_paper/experiments/zona1_to_zona10
+Experiment config: experiments/zona1_to_zona10
 
 === Test Summary ===
 LogisticRegression   macro_f1=0.7309  acc=0.9059  kappa=0.4621  tss=0.4301

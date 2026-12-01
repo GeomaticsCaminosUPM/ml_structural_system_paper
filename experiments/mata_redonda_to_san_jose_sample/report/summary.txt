@@ -1,4 +1,4 @@
-Experiment config: /home/miguel/Documents/Proyectos/SismicaUPM/StructuralSystemPaper/code/ml_structural_system_paper/experiments/mata_redonda_to_san_jose_sample
+Experiment config: experiments/mata_redonda_to_san_jose_sample
 
 === Test Summary ===
 LogisticRegression   macro_f1=0.6738  acc=0.9305  kappa=0.3514  tss=0.5018

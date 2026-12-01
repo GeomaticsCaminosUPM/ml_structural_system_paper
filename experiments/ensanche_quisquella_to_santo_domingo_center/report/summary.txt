@@ -1,4 +1,4 @@
-Experiment config: /home/miguel/Documents/Proyectos/SismicaUPM/StructuralSystemPaper/code/ml_structural_system_paper/experiments/ensanche_quisquella_to_santo_domingo_center
+Experiment config: experiments/ensanche_quisquella_to_santo_domingo_center
 
 === Test Summary ===
 LogisticRegression   macro_f1=0.9189  acc=0.9289  kappa=0.8381  tss=0.8184

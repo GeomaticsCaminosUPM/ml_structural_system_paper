@@ -1,4 +1,4 @@
-Experiment config: /home/miguel/Documents/Proyectos/SismicaUPM/StructuralSystemPaper/code/ml_structural_system_paper/experiments/loo_guatemala
+Experiment config: experiments/loo_guatemala
 
 === Test Summary ===
 LogisticRegression   macro_f1=0.7384  acc=0.9166  kappa=0.4796  tss=0.3999

@@ -1,4 +1,4 @@
-Experiment config: /home/miguel/Documents/Proyectos/SismicaUPM/StructuralSystemPaper/code/ml_structural_system_paper/experiments/loo_santo_domingo
+Experiment config: experiments/loo_santo_domingo
 
 === Test Summary ===
 LogisticRegression   macro_f1=0.3595  acc=0.7198  kappa=0.4712  tss=0.2865

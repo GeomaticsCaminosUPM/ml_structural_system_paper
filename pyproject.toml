@@ -38,4 +38,4 @@ override-dependencies = [
 ]
 
 [tool.uv.sources]
-ml-structural-system = { path = "../../../code/ml_structural_system", editable = true }
+ml-structural-system = { git = "https://github.com/GeomaticsCaminosUPM/ml_structural_system", rev = "85165453786e0703eaf89409dea65f02002b6839" }

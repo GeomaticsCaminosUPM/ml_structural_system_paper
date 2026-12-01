@@ -1,4 +1,4 @@
-Experiment config: /home/miguel/Documents/Proyectos/SismicaUPM/StructuralSystemPaper/code/ml_structural_system_paper/experiments/santo_domingo_no_roof_code_year
+Experiment config: experiments/santo_domingo_no_roof_code_year
 
 === Test Summary ===
 LogisticRegression   macro_f1=0.9474  acc=0.9600  kappa=0.8951  tss=0.8548

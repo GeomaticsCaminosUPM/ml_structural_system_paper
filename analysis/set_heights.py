@@ -1,12 +1,14 @@
-"""Height of every building: the drone height if available, else the surveyed number of floors x 3 m, else
+"""Height of every building: the drone height if available, else the surveyed number of stories x 3 m, else
 the GlobalBuildingAtlas height already in the file. Rewrites data_private/ and the surveyed buildings of data/.
 
-Like footprint_features.py it needs the unaltered footprint-attribute files of the authors (paths below), so it is
+Like footprint_features.py it needs the unaltered footprint-attribute files of the authors (SURVEY_ATTRIBUTES_DIR), so it is
 not part of reproduce_paper.py. Run it before the splits are made when the heights change."""
+import os
 import geopandas as gpd, numpy as np, pandas as pd
 from pathlib import Path
-ROOT = Path("/home/miguel/Documents/Proyectos/SismicaUPM")
-REPO = ROOT / "StructuralSystemPaper/code/ml_structural_system_paper"
+REPO = Path(__file__).resolve().parent.parent
+# Folder with the authors' unaltered footprint-attribute files (not public): set SURVEY_ATTRIBUTES_DIR.
+SOURCES = Path(os.environ.get("SURVEY_ATTRIBUTES_DIR", REPO / "data_private" / "attributes"))
 FLOOR = 3.0; MIN_H = 2.5
 SRC = {"guatemala/zona1": "Guatemala/Zona1/guatemala_pilot_region", "guatemala/zona10": "Guatemala/Zona10/guatemala_zona10",
        "san_jose/mata_redonda": "SanJose/MataRedonda/san_jose_pilot_region", "san_jose/san_jose_sample": "SanJose/Esquivel/san_jose_esquivel",
@@ -17,7 +19,7 @@ def write(g, path):
     tmp = path.with_suffix(".tmp.gpkg"); tmp.unlink(missing_ok=True)
     g.to_file(tmp, driver="GPKG", layer=path.stem); tmp.replace(path)
 for key, src in SRC.items():
-    s = gpd.read_file(ROOT / "code/data" / f"{src}_footprint_attributes_pass.gpkg", ignore_geometry=True).drop_duplicates("id").set_index("id")
+    s = gpd.read_file(SOURCES / f"{src}_footprint_attributes_pass.gpkg", ignore_geometry=True).drop_duplicates("id").set_index("id")
     priv = REPO / "data_private" / f"{key}.gpkg"; g = gpd.read_file(priv)
     drone = g["id"].map(s["drone_height"]).astype(float); floors = g["id"].map(s["survey_n_floors"]).astype(float)
     new = g["height"].astype(float).copy(); src_used = pd.Series("gba", index=g.index)
