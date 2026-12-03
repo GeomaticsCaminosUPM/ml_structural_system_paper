@@ -1,4 +1,4 @@
-# Citywide building structural system mapping from sparse field data using satellite data and machine learning
+# Scaling sparse field surveys of building structural systems to whole cities with footprints and remote sensing
 
 Data and code to reproduce every table and figure of the paper. The models predict the structural system of individual buildings (adobe, reinforced concrete, masonry or steel) from the building footprint, its neighbors and a few low-cost attributes (height, construction era, code level and roof material). They are trained on field surveys from Guatemala City, San José (Costa Rica) and Santo Domingo (Dominican Republic) and evaluated within each city, across cities, across districts of the same city and as a single model trained on the three cities combined.
 
@@ -14,7 +14,7 @@ The method itself is the [`ml_structural_system`](https://github.com/GeomaticsCa
 ## Contents
 
 ```
-reproduce_paper.py      runs everything: python reproduce_paper.py
+reproduce_paper.py      runs everything (python reproduce_paper.py)
 paper_results.ipynb     interactive walk-through with maps, ready for Google Colab
 docs/map/               interactive 3D map of the buildings and predictions (GitHub Pages)
 data/                   the six labeled surveys (GeoPackage), plus Overture Maps footprints for Figure 1 in data/context/
@@ -73,12 +73,14 @@ python reproduce_paper.py extra                                   # extra analys
 | `experiments` | Splits, trains and tests the five models in each of the 13 experiments | `experiments/*/` |
 | `learning_curve` | Learning curve of XGBoost in each city (Section 5.2) | `experiments/learning_curve_summary.csv` |
 | `results` | Every number in the tables and text | `results/*.json` |
-| `figures` | Figures 1 to 7 | `figures/*.jpg` |
-| `tables` | Tables 1 to 6 (Tables 5 and 6 need `results/height_sources.json`, `results_gba_only/` and the `extra` step) | `results/tables/*.tex` |
+| `figures` | Figures 1 to 6 | `figures/*.jpg` |
+| `tables` | Tables 1 to 7 (Tables 5 to 7 need `results/height_sources.json`, `results_gba_only/` and the `extra` step) | `results/tables/*.tex` |
 | `map` | Data of the interactive map | `docs/map/data/` |
 | `extra` | Analyses that are not in the paper (see below). Not part of the default run | `results/class_set_experiments.json`, `results/probability_experiments.json` |
 
-Every run trains the models from scratch: the `experiments` and `learning_curve` steps first delete the splits, models and reports of earlier runs. To continue an interrupted run instead, add `--resume`. Figures 1 to 3 and Table 1 only need the data, so `python reproduce_paper.py figures` draws them right after installation (Figures 4 to 7 need the earlier steps).
+Two inputs of Table 5 are stored and not recomputed: `results/height_sources.json` (the height source of each labeled building) and `results_gba_only/` (the `results/*.json` files of the same experiments run with the GlobalBuildingAtlas height alone for every building). Both come from the authors' unaltered data, since the public files keep the final heights of the surveyed buildings.
+
+Every run trains the models from scratch. The `experiments` and `learning_curve` steps first delete the splits, models and reports of earlier runs. To continue an interrupted run instead, add `--resume`. Figures 1 to 3 and Table 1 only need the data, so `python reproduce_paper.py figures` draws them right after installation (Figures 4 to 6 need the earlier steps).
 
 A run's outputs are meant to be committed, so the results can be reused without retraining. Git tracks, per experiment:
 
@@ -100,9 +102,9 @@ It also tracks the learning-curve tables, `results/` and `figures/`. Training by
 - **Label shift** (`analysis/label_shift_experiments.py`): the probabilities of the four models with the class shares adjusted (to the training shares, estimated by EM without labels, estimated from 50 or 300 labeled target buildings, or the true shares as an upper bound). It gives no consistent gain.
 - **Local recalibration** (`analysis/local_calibration_experiments.py`): the mean probability of the paper's five models recalibrated (logistic regression on the log-probabilities) with the validation set of the training data or with 50, 100 or 300 labeled buildings of the target area, scored with the Brier skill on the remaining target buildings.
 
-The model disagreement analysis (`analysis/disagreement_check.py`, Table 4) is part of the `results` step, which also runs `analysis/uncertainty_flags.py`: four more rules for flagging likely errors (one model differs, two models differ as in the paper, at least two models uncertain between two classes, at least two models whose probabilities differ from the mean of the five). The paper uses "two models differ".
+The model disagreement analysis (`analysis/disagreement_check.py`, Table 4) is part of the `results` step, which also runs `analysis/uncertainty_flags.py` for four more rules for flagging likely errors (one model differs, two models differ as in the paper, at least two models uncertain between two classes, at least two models whose probabilities differ from the mean of the five). The paper uses "two models differ".
 
-The `results` step also runs `analysis/random_baseline.py` and `analysis/pooled_city_rows.py`: the expected scores of a random baseline (every building gets a class drawn from the class shares of the test set, in closed form) and the three-city rows of Table 3. They feed the baseline columns and rows of Tables 2 and 3.
+The `extra` step also runs `experiments/feature_ablation.py` (Table 7: the best model of each city and the three-city model with subsets of the attributes). The `results` step also runs `analysis/flag_errors_table.py` (counts and intervals of Table 4), `analysis/random_baseline.py` and `analysis/pooled_city_rows.py` for the expected scores of a random baseline (every building gets a class drawn from the class shares of the test set, in closed form) and the three-city rows of Table 3. They feed the baseline columns and rows of Tables 2 and 3.
 
 The experiments are:
 
@@ -125,9 +127,9 @@ The experiments are:
 - training of a chosen experiment from scratch, or of the full paper
 - maps of the spatial split, the test predictions, the errors and the agreement between models
 - confusion matrices and score tables
-- the paper's Tables 2 and 3 and Figures 4 to 7 after a full run
+- the paper's Tables 2 and 3 and Figures 4 to 6 after a full run
 
-Open it in [Google Colab](https://colab.research.google.com/github/GeomaticsCaminosUPM/ml_structural_system_paper/blob/main/paper_results.ipynb) with a GPU runtime: the first cell clones this repository and installs everything. To run it locally, start Jupyter from the repository root (for example `uv run --group notebook --with jupyterlab jupyter lab`): the first cell installs whatever the kernel lacks.
+Open it in [Google Colab](https://colab.research.google.com/github/GeomaticsCaminosUPM/ml_structural_system_paper/blob/main/paper_results.ipynb) with a GPU runtime: the first cell clones this repository and installs everything. To run it locally, start Jupyter from the repository root (for example `uv run --group notebook --with jupyterlab jupyter lab`). The first cell installs whatever the kernel lacks.
 
 ## Results
 
@@ -135,7 +137,6 @@ Open it in [Google Colab](https://colab.research.google.com/github/GeomaticsCami
 
 ![Learning curve](docs/figures/learning_curve.jpg)
 
-![Transfer loss](docs/figures/transfer_loss.jpg)
 
 ![Feature importance](docs/figures/feature_importance.jpg)
 

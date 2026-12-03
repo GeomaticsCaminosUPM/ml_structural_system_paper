@@ -1,0 +1,130 @@
+{
+  "guatemala": {
+    "model": "HistGradientBoosting",
+    "all_features": {
+      "macro_f1": 0.5996914116036374,
+      "cohen_kappa": 0.4525669774578071
+    },
+    "no_roof_code_year": {
+      "macro_f1": 0.6002074998584058,
+      "cohen_kappa": 0.4397255640914143
+    },
+    "no_roof": {
+      "macro_f1": 0.569481730914518,
+      "cohen_kappa": 0.4039867849586102
+    },
+    "no_era": {
+      "macro_f1": 0.586398995324314,
+      "cohen_kappa": 0.4497395378978589
+    },
+    "no_geometry": {
+      "macro_f1": 0.5631065215740779,
+      "cohen_kappa": 0.3178493456514499
+    },
+    "height_only": {
+      "macro_f1": 0.5648042326448474,
+      "cohen_kappa": 0.310511077048042
+    },
+    "no_three": {
+      "macro_f1": 0.6002074998584058,
+      "cohen_kappa": 0.4397255640914143
+    }
+  },
+  "san_jose": {
+    "model": "RandomForest",
+    "all_features": {
+      "macro_f1": 0.7021753061784647,
+      "cohen_kappa": 0.5533079537611397
+    },
+    "no_roof_code_year": {
+      "macro_f1": 0.6804629206672885,
+      "cohen_kappa": 0.5222979257636919
+    },
+    "no_roof": {
+      "macro_f1": 0.6604130438994765,
+      "cohen_kappa": 0.5015788820096152
+    },
+    "no_era": {
+      "macro_f1": 0.6617910980702654,
+      "cohen_kappa": 0.5023122622558448
+    },
+    "no_geometry": {
+      "macro_f1": 0.4659962225716179,
+      "cohen_kappa": 0.2370131572050112
+    },
+    "height_only": {
+      "macro_f1": 0.4709850954706163,
+      "cohen_kappa": 0.291775637672687
+    },
+    "no_three": {
+      "macro_f1": 0.6804629206672885,
+      "cohen_kappa": 0.5222979257636919
+    }
+  },
+  "santo_domingo": {
+    "model": "LogisticRegression",
+    "all_features": {
+      "macro_f1": 0.9535411934751188,
+      "cohen_kappa": 0.9072356215213356
+    },
+    "no_roof_code_year": {
+      "macro_f1": 0.9474367293964958,
+      "cohen_kappa": 0.895094026835207
+    },
+    "no_roof": {
+      "macro_f1": 0.9545454545454546,
+      "cohen_kappa": 0.9091276252019386
+    },
+    "no_era": {
+      "macro_f1": 0.9286770921386308,
+      "cohen_kappa": 0.8578947368421053
+    },
+    "no_geometry": {
+      "macro_f1": 0.9485897077864378,
+      "cohen_kappa": 0.8972446338864363
+    },
+    "height_only": {
+      "macro_f1": 0.9338624338624338,
+      "cohen_kappa": 0.8677378269814833
+    },
+    "no_three": {
+      "macro_f1": 0.9474367293964958,
+      "cohen_kappa": 0.895094026835207
+    }
+  },
+  "all_cities": {
+    "model": "XGBoost",
+    "all_features": {
+      "macro_f1": 0.599435428037123,
+      "cohen_kappa": 0.5699274609280504
+    },
+    "no_roof": {
+      "macro_f1": 0.5882569148386345,
+      "cohen_kappa": 0.5617065907121785
+    },
+    "no_era": {
+      "macro_f1": 0.5534815372672979,
+      "cohen_kappa": 0.5255639848528685
+    },
+    "no_three": {
+      "macro_f1": 0.5561466450485133,
+      "cohen_kappa": 0.5259001080823806
+    },
+    "no_geometry": {
+      "macro_f1": 0.4637733887733887,
+      "cohen_kappa": 0.4357953682932177
+    },
+    "height_only": {
+      "macro_f1": 0.3678723114082516,
+      "cohen_kappa": 0.3159459326292969
+    },
+    "no_code_quality": {
+      "macro_f1": 0.5962148629704718,
+      "cohen_kappa": 0.5639065629663864
+    },
+    "no_remote_sensing": {
+      "macro_f1": 0.4501292752710187,
+      "cohen_kappa": 0.3658019658517069
+    }
+  }
+}

@@ -1,7 +1,7 @@
 """Transfer and pooled per-city metrics (Table tab:transfer, Section 5.3).
 
 Macro F1 is averaged over the classes with at least one building in each
-test set; a prediction of a class absent from that test set still counts as
+test set. A prediction of a class absent from that test set still counts as
 an error for the building's true class. Delta F1 compares each transfer
 result with the best city-specific model (Table tab:basecities) on the
 classes present in both test sets. Kappa and TSS use results_analysis.py's

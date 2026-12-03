@@ -2,7 +2,7 @@
 change in Cohen's kappa and macro F1 of each city's best base model
 (Table tab:basecities) on the same test buildings, with a 95% paired
 percentile block bootstrap (2,000 resamples of the test set's spatial
-blocks; both models are scored on the same resample).
+blocks, with both models scored on the same resample).
 
 Needs report/per_sample_5models.csv in <city> and <city>_no_roof_code_year
 (the Guatemala City one from experiments/guatemala_ablation.py).

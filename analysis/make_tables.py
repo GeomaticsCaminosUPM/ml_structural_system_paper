@@ -1,7 +1,7 @@
-"""Tables 1-6 of the paper as LaTeX ``tabular`` environments.
+"""Tables 1-7 of the paper as LaTeX ``tabular`` environments.
 
 Reads the JSON files written by the ``results`` step of reproduce_paper.py and
-writes results/tables/table{1,...,6}_*.tex. Tables whose inputs are missing
+writes results/tables/table{1,...,7}_*.tex. Tables whose inputs are missing
 are skipped with a message.
 """
 from __future__ import annotations
@@ -53,7 +53,7 @@ def thousands(n: int) -> str:
 
 
 def emph_row(cells: list[str]) -> str:
-    """Italic table row (majority baseline); empty cells stay empty."""
+    """Italic table row (majority baseline). Empty cells stay empty."""
     return " & ".join(rf"\emph{{{c}}}" if c else "" for c in cells) + r" \\"
 
 
@@ -107,10 +107,12 @@ def table2() -> None:
             lines.append(f" & {label} & {f2(r['macro_f1'])} & {ci(boot[exp]['models'][m]['ci95'])} & "
                          f"{f2(r['accuracy'])} & {f2(r['cohen_kappa'])} & {f2(r['tss_macro'])} \\\\")
         maj = entry["majority_baseline"]
-        lines.append(emph_row(["", "Majority baseline", f2(maj["macro_f1"]), "--", f2(maj["accuracy"]), "--", "--"]))
-        if rnd is not None:
-            lines.append(emph_row(["", "Random baseline", f2(rnd[exp]["macro_f1"]), "--", f2(rnd[exp]["accuracy"]),
-                                   "--", "--"]))
+        if rnd is not None:  # both baselines in one row: majority / random
+            lines.append(emph_row(["", "Majority / random",
+                                   f"{f2(maj['macro_f1'])} / {f2(rnd[exp]['macro_f1'])}", "--",
+                                   f"{f2(maj['accuracy'])} / {f2(rnd[exp]['accuracy'])}", "--", "--"]))
+        else:
+            lines.append(emph_row(["", "Majority baseline", f2(maj["macro_f1"]), "--", f2(maj["accuracy"]), "--", "--"]))
     lines += [r"\bottomrule", r"\end{tabular}"]
     write("table2_base_cities", lines)
 
@@ -153,16 +155,14 @@ def table3() -> None:
 
 
 def table4() -> None:
-    """Disagreement among the five models as an error detector, within-city and in the transfer settings."""
-    dis = load("disagreement_check")
-    if dis is None or any("lift_two_differ" not in dis.get(e, {}) for e in [*BASE_EXP.values(), *LOO.values(), *DISTRICT.values()]):
+    """Buildings on which at least two of the five models differ from the majority vote, and the errors they contain."""
+    fl = load("flag_errors_table")
+    if fl is None:
         print("Table 4 skipped: run the results step first")
         return
-    pct = lambda v, d=0: rf"{100 * v:.{d}f}\%"
     lines = [r"\begin{tabular}{lrrrrr}", r"\toprule",
-             r" & Flagged & \multicolumn{2}{c}{Error rate} & Errors & Errors per \\",
-             r"\cmidrule(lr){3-4}",
-             r"Setting & buildings & Flagged & Others & found & building \\", r"\midrule"]
+             r" & & \multicolumn{2}{c}{Errors per 100 checked} & & \\", r"\cmidrule(lr){3-4}",
+             r"Setting & Flagged & Flagged & Random & Errors found & Share (95\% CI) \\", r"\midrule"]
     for k, (title, experiments) in enumerate([("Within-city (trained and tested in the same city)", BASE_EXP),
                                               ("Leave-one-city-out (trained on the other two cities)", LOO),
                                               (r"Single-district survey $\to$ larger-area survey, same city", DISTRICT)]):
@@ -170,10 +170,10 @@ def table4() -> None:
             lines.append(r"\midrule")
         lines.append(rf"\multicolumn{{6}}{{l}}{{\textit{{{title}}}}} \\")
         for city, exp in experiments.items():
-            r = dis[exp]
-            lines.append(f"{CITY_NAMES[city]} & {pct(r['share_two_differ'], 1)} & {pct(r['error_rate_two_differ'])} & "
-                         f"{pct(r['error_rate_fewer_than_two_differ'])} & {pct(r['share_errors_two_differ'])} & "
-                         rf"{r['lift_two_differ']:.1f}$\times$ \\")
+            r = fl[exp]; lo, hi = r["share_found_ci95"]
+            lines.append(f"{CITY_NAMES[city]} & {r['n_flagged']} of {r['n_test']} & {r['errors_per_100_flagged']:.0f} & "
+                         f"{r['errors_per_100_random']:.0f} & {r['n_errors_flagged']} of {r['n_errors']} & "
+                         rf"{100 * r['share_found']:.0f}\% [{100 * lo:.0f}, {100 * hi:.0f}] \\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     write("table4_disagreement", lines)
 
@@ -224,6 +224,26 @@ def table6() -> None:
     write("table6_brier", lines)
 
 
+def table7() -> None:
+    """Macro F1 (kappa) of the best model of each city with subsets of the attributes."""
+    ab = load("feature_ablation")
+    if ab is None:
+        print("Table 7 skipped: run experiments/feature_ablation.py (extra step) first")
+        return
+    rows = [("All 27 variables", "all_features"), ("No roof material", "no_roof"),
+            ("No era, code quality", "no_era"),
+            ("No roof, era, code quality", "no_three"),
+            ("No footprint descriptors", "no_geometry"), ("Height only", "height_only")]
+    cities = [*BASE_EXP.values(), "all_cities"]
+    lines = [r"\begin{tabular}{lrrrr}", r"\toprule",
+             r"Attributes & \shortstack[r]{Guatemala\\City} & San Jos\'e & \shortstack[r]{Santo\\Domingo} & \shortstack[r]{Three\\cities} \\", r"\midrule"]
+    for label, key in rows:
+        cells = [f"{ab[exp][key]['macro_f1']:.2f} ({ab[exp][key]['cohen_kappa']:.2f})" for exp in cities]
+        lines.append(f"{label} & " + " & ".join(cells) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    write("table7_ablation", lines)
+
+
 if __name__ == "__main__":
     table1()
     table2()
@@ -231,3 +251,4 @@ if __name__ == "__main__":
     table4()
     table5()
     table6()
+    table7()

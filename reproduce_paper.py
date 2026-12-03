@@ -11,8 +11,8 @@ Steps, in order:
     experiments     split the data, then train and test the five models in each experiment
     learning_curve  learning curve of XGBoost in each city (Section 5.2)
     results         every number in the tables and text -> results/*.json
-    figures         Figures 1-7 -> figures/*.jpg
-    tables          Tables 1-6 -> results/tables/*.tex
+    figures         Figures 1-6 -> figures/*.jpg
+    tables          Tables 1-7 -> results/tables/*.tex
     map             data of the interactive map -> docs/map/data/
     extra           analyses that are not in the paper (not part of the default run, several hours):
                     the 12 two-class and three-class variants (extra_experiments.py), their comparison
@@ -119,6 +119,7 @@ def results() -> None:
                    "random_baseline.py",           # random baseline of Tables 2 and 3
                    "pooled_city_rows.py",          # three-city model rows of Table 3 (Section 5.3)
                    "disagreement_check.py",        # model disagreement (Section 5.3)
+                   "flag_errors_table.py",         # counts and intervals of Table 4 (Section 5.3)
                    "uncertainty_flags.py",         # the same test for rules based on the probabilities (extra, not in the paper)
                    "feature_importance.py",        # feature ranking (Section 5.5)
                    "ablation_bootstrap.py"]:       # attribute ablation (Section 5.5)
@@ -128,10 +129,9 @@ def results() -> None:
 def figures() -> None:
     python("method_figures.py", ANALYSIS)        # Figures 1-3 (data only)
     if not (ROOT / "results" / "present_class_metrics.json").exists():
-        print("Figures 4-7 skipped: run the experiments, learning_curve and results steps first.")
+        print("Figures 4-6 skipped: run the experiments, learning_curve and results steps first.")
         return
-    python("results_figures.py", ANALYSIS)       # Figures 4, 5 and 7
-    python("transfer_loss_figure.py", ANALYSIS)  # Figure 6
+    python("results_figures.py", ANALYSIS)       # Figures 4, 5 and 6
 
 
 def tables() -> None:
@@ -170,6 +170,7 @@ def extra() -> None:
     python("probability_experiments.py", ANALYSIS)
     python("label_shift_experiments.py", ANALYSIS)
     python("local_calibration_experiments.py", ANALYSIS)
+    python("feature_ablation.py", EXPERIMENTS)  # attribute ablations of the best model of each base city
 
 
 STEPS = ["experiments", "learning_curve", "results", "figures", "tables", "map", "extra"]

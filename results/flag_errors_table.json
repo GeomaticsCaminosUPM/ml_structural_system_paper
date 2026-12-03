@@ -1,0 +1,119 @@
+{
+  "guatemala": {
+    "n_test": 892,
+    "n_flagged": 61,
+    "n_errors": 114,
+    "n_errors_flagged": 24,
+    "errors_per_100_flagged": 39.34426229508197,
+    "errors_per_100_random": 12.780269058295964,
+    "share_found": 0.21052631578947367,
+    "share_found_ci95": [
+      0.13767949740725968,
+      0.2912722491909384
+    ]
+  },
+  "san_jose": {
+    "n_test": 1354,
+    "n_flagged": 79,
+    "n_errors": 74,
+    "n_errors_flagged": 33,
+    "errors_per_100_flagged": 41.77215189873418,
+    "errors_per_100_random": 5.465288035450517,
+    "share_found": 0.44594594594594594,
+    "share_found_ci95": [
+      0.33766233766233766,
+      0.5593270782889426
+    ]
+  },
+  "santo_domingo": {
+    "n_test": 225,
+    "n_flagged": 11,
+    "n_errors": 11,
+    "n_errors_flagged": 8,
+    "errors_per_100_flagged": 72.72727272727273,
+    "errors_per_100_random": 4.888888888888889,
+    "share_found": 0.7272727272727273,
+    "share_found_ci95": [
+      0.42857142857142855,
+      1.0
+    ]
+  },
+  "loo_guatemala": {
+    "n_test": 4451,
+    "n_flagged": 77,
+    "n_errors": 375,
+    "n_errors_flagged": 36,
+    "errors_per_100_flagged": 46.753246753246756,
+    "errors_per_100_random": 8.425073017299484,
+    "share_found": 0.096,
+    "share_found_ci95": [
+      0.06399952606635072,
+      0.13300579811333635
+    ]
+  },
+  "loo_san_jose": {
+    "n_test": 6736,
+    "n_flagged": 1366,
+    "n_errors": 1590,
+    "n_errors_flagged": 793,
+    "errors_per_100_flagged": 58.05270863836017,
+    "errors_per_100_random": 23.604513064133016,
+    "share_found": 0.4987421383647799,
+    "share_found_ci95": [
+      0.47214903335636876,
+      0.5258020710841722
+    ]
+  },
+  "loo_santo_domingo": {
+    "n_test": 967,
+    "n_flagged": 136,
+    "n_errors": 155,
+    "n_errors_flagged": 46,
+    "errors_per_100_flagged": 33.8235294117647,
+    "errors_per_100_random": 16.028955532574972,
+    "share_found": 0.2967741935483871,
+    "share_found_ci95": [
+      0.2255586148469766,
+      0.3661992302653128
+    ]
+  },
+  "zona1_to_zona10": {
+    "n_test": 4303,
+    "n_flagged": 2181,
+    "n_errors": 2073,
+    "n_errors_flagged": 1211,
+    "errors_per_100_flagged": 55.52498853736818,
+    "errors_per_100_random": 48.1756913781083,
+    "share_found": 0.5841775205016884,
+    "share_found_ci95": [
+      0.5570134250601122,
+      0.6103897711199692
+    ]
+  },
+  "mata_redonda_to_san_jose_sample": {
+    "n_test": 6176,
+    "n_flagged": 444,
+    "n_errors": 448,
+    "n_errors_flagged": 203,
+    "errors_per_100_flagged": 45.72072072072072,
+    "errors_per_100_random": 7.253886010362694,
+    "share_found": 0.453125,
+    "share_found_ci95": [
+      0.4062482753863135,
+      0.49780701754385964
+    ]
+  },
+  "ensanche_quisquella_to_santo_domingo_center": {
+    "n_test": 211,
+    "n_flagged": 3,
+    "n_errors": 19,
+    "n_errors_flagged": 1,
+    "errors_per_100_flagged": 33.333333333333336,
+    "errors_per_100_random": 9.004739336492891,
+    "share_found": 0.05263157894736842,
+    "share_found_ci95": [
+      0.0,
+      0.1875
+    ]
+  }
+}

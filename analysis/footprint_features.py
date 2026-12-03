@@ -4,8 +4,8 @@ The 18 plan-shape indices and the 5 neighbor descriptors are computed on the
 real footprints (data_private/), where every neighbor of a surveyed building
 is in place. The contact forces are proportional to the shared wall area, so
 they use each building's height (missing heights take the median of their
-file). Walls closer than CONTACT_BUFFER_M count as shared: neighboring
-footprints that touch rarely have exactly collinear edges, and without this
+file). Walls closer than CONTACT_BUFFER_M count as shared. Neighboring
+footprints that touch rarely have exactly collinear edges, so without this
 tolerance most of such a shared wall can be missed.
 
 Writes the indices of every building into data_private/ and those of the

@@ -9,7 +9,7 @@ resolution-markers = [
 ]
 
 [manifest]
-overrides = [{ name = "footprint-attributes", git = "https://github.com/GeomaticsCaminosUPM/footprint_attributes?rev=v1.1.1" }]
+overrides = [{ name = "footprint-attributes", git = "https://github.com/GeomaticsCaminosUPM/footprint_attributes?rev=v1.0.0" }]
 
 [[package]]
 name = "aiohappyeyeballs"
@@ -851,8 +851,8 @@ wheels = [
 
 [[package]]
 name = "footprint-attributes"
-version = "1.1.0"
-source = { git = "https://github.com/GeomaticsCaminosUPM/footprint_attributes?rev=v1.1.1#3abae021807f82a61a4f7c858bddccfbc3ae21c1" }
+version = "1.1.1"
+source = { git = "https://github.com/GeomaticsCaminosUPM/footprint_attributes?rev=v1.0.0#700b85048b45142a9ac02956f6b2f6f999218020" }
 dependencies = [
     { name = "geopandas" },
     { name = "numpy" },

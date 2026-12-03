@@ -1,11 +1,11 @@
 """95% confidence intervals for the macro F1 in the paper's results tables,
 from a percentile bootstrap that resamples the test set's spatial blocks
-(the blocks of touching buildings that define the spatially grouped split)
-rather than individual buildings, so the interval reflects the same spatial
+(the blocks of touching buildings that define the spatially grouped split),
+not individual buildings, so the interval reflects the same spatial
 dependence the split is designed around.
 
-Classes averaged over match each table: the experiment's label set for the
-base-city and pooled tables (every class is present in those test sets), and
+Classes averaged over match each table. They are the experiment's label set for
+the base-city and pooled tables (every class is present in those test sets) and
 the classes present in the target test set for the transfer table (as in
 present_class_metrics.py).
 

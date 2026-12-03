@@ -1,4 +1,4 @@
-"""Consensus feature ranking per base city (Section 5.5, Figure 7): the mean
+"""Consensus feature ranking per base city (Section 5.5, Figure 6). It is the mean
 rank of each feature across the five models (SHAP for four of them,
 permutation importance for Histogram-based gradient boosting), computed on
 each city's test split.

@@ -38,6 +38,13 @@ experiments/*/preprocessed_splits/*
 # their trained models. Their small summaries stay in results/.
 experiments/*_2class/
 experiments/*_3class/
+experiments/*_height_only/
+experiments/*_no_roof/
+experiments/*_no_era/
+experiments/*_no_geometry/
+experiments/*_no_three/
+experiments/*_no_code_quality/
+experiments/*_no_remote_sensing/
 
 # Figures and tables of the GBA-only repetition. Table 5 only reads its JSON files.
 results_gba_only/figures/

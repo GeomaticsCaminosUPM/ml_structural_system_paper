@@ -133,7 +133,7 @@ def fig_what_the_model_sees() -> None:
     # Arrows start at the building centroid and show the net push the building
     # receives from the neighbors it abuts, i.e. pointing away from them (the
     # reverse of footprint_attributes' vectors, which point toward the
-    # neighbors; the classifier uses only magnitudes and angles, so the sign
+    # neighbors. The classifier uses only magnitudes and angles, so the sign
     # is a display choice). Length is proportional to the
     # net contact force normalized as in the position classifier:
     # |resultant| / (sqrt(footprint area) x height), whose lateral-contact
@@ -369,7 +369,7 @@ def fig_workflow() -> None:
 # Labeled buildings come from the datasets used in the paper, so n matches Table
 # tab:class-imbalance.
 
-SURVEYS = [  # top row: larger-area surveys; bottom row: single-district surveys
+SURVEYS = [  # top row larger-area surveys, bottom row single-district surveys
     ("guatemala/zona10.gpkg", "Guatemala City", "Zona 10"),
     ("san_jose/san_jose_sample.gpkg", "San José", "citywide sample"),
     ("santo_domingo/santo_domingo_center.gpkg", "Santo Domingo", "citywide sample"),

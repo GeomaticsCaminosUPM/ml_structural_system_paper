@@ -1,6 +1,6 @@
 """Results figures: confusion matrices of each city's best model (Figure 4),
 per-city learning curve (Figure 5) and consensus feature ranking
-(Figure 7). Style comes from paper_style.py and figures are drawn at the
+(Figure 6). Style comes from paper_style.py and figures are drawn at the
 paper's real text width.
 """
 from __future__ import annotations
@@ -143,7 +143,7 @@ def fig_learning_curve():
     # "5 repeated splits" mean (every city's target_size=50 loses all or
     # most repeats, san_jose's target_size=100 keeps 2 of 5). Drop any
     # point with fewer than 3 valid repeats, uniformly across cities,
-    # rather than plotting it as if it were solid.
+    # and is not plotted as if it were solid.
     df = df[df["count"] >= 3]
     # XGBoost is used uniformly across all three cities so the curves are
     # directly comparable; it is NOT each city's top-ranked model (Table
@@ -152,7 +152,7 @@ def fig_learning_curve():
     # instead, labeling this panel "best" would misstate that table).
     model = "XGBoost"
     titles = {"guatemala": "Guatemala City", "san_jose": "San José", "santo_domingo": "Santo Domingo"}
-    # Explicit per-city ticks rather than an automatic log-decade locator:
+    # Explicit per-city ticks, not an automatic log-decade locator:
     # Santo Domingo's whole range (50-785) sits inside a single decade, so a
     # decade-only locator (10^2, 10^3, ...) shows just one tick and makes
     # the axis look like it stops instead of spanning the panel; each

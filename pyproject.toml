@@ -1,7 +1,7 @@
 [project]
 name = "ml-structural-system-paper"
 version = "1.0.0"
-description = "Data and code to reproduce the paper 'Citywide building structural system mapping from sparse field data using satellite data and machine learning'."
+description = "Data and code to reproduce the paper 'Scaling sparse field surveys of building structural systems to whole cities with footprints and remote sensing'."
 readme = "README.md"
 license = "EUPL-1.2"
 requires-python = ">=3.12"
@@ -31,10 +31,10 @@ notebook = ["folium>=0.17", "ipywidgets>=8.1", "ipykernel>=6.29"]
 
 [tool.uv]
 package = false
-# The footprint_attributes version used for the paper's footprint indices
+# The footprint_attributes release (v1.0.0) used for the paper's footprint indices
 # (analysis/footprint_features.py) and Figure 2.
 override-dependencies = [
-    "footprint-attributes @ git+https://github.com/GeomaticsCaminosUPM/footprint_attributes@v1.1.1",
+    "footprint-attributes @ git+https://github.com/GeomaticsCaminosUPM/footprint_attributes@v1.0.0",
 ]
 
 [tool.uv.sources]
