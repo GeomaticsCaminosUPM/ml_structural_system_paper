@@ -1,4 +1,4 @@
-# Scaling sparse field surveys of building structural systems to whole cities with footprints and remote sensing
+# Scaling sparse field surveys of building structural systems to whole cities using footprints and remote sensing
 
 Data and code to reproduce every table and figure of the paper. The models predict the structural system of individual buildings (adobe, reinforced concrete, masonry or steel) from the building footprint, its neighbors and a few low-cost attributes (height, construction era, code level and roof material). They are trained on field surveys from Guatemala City, San José (Costa Rica) and Santo Domingo (Dominican Republic) and evaluated within each city, across cities, across districts of the same city and as a single model trained on the three cities combined.
 
@@ -36,7 +36,7 @@ Each file holds every building footprint of one survey area. Surveyed buildings 
 | Santo Domingo | `santo_domingo/santo_domingo_center.gpkg` | citywide sample | 211 |
 | Santo Domingo | `santo_domingo/ensanche_quisquella.gpkg` | Ensanche Quisqueya | 756 |
 
-Columns: `id`, `dataset` (file name), `city`, `block_id` (group of touching buildings), `survey_structural_system`, the 27 model features and `geometry`. The features are `height` (m), `year` (construction era), `code_quality`, `roof_material`, 18 plan-shape indices and 5 neighbor descriptors, computed with [footprint_attributes](https://github.com/GeomaticsCaminosUPM/footprint_attributes) 1.1 by `analysis/footprint_features.py` (contact forces weighted by building height, walls closer than 10 cm count as shared). That script needs the real footprints, so it is not part of `reproduce_paper.py`.
+Columns: `id`, `dataset` (file name), `city`, `block_id` (group of touching buildings), `survey_structural_system`, the 27 model features and `geometry`. The features are `height` (m), `year` (construction era), `code_quality`, `roof_material`, 18 plan-shape indices and 5 neighbor descriptors, computed with [footprint_attributes](https://github.com/GeomaticsCaminosUPM/footprint_attributes) 1.0.0 by `analysis/footprint_features.py` (contact forces weighted by building height, walls closer than 10 cm count as shared). That script needs the real footprints, so it is not part of `reproduce_paper.py`.
 
 The survey codes are grouped into the four classes of the paper by `label_replacements` in `experiments/main.yaml`: ADO (adobe), CR (reinforced concrete, including steel frames), M (masonry) and S/W (light steel and light wood, merged because they are structurally similar lightweight framed systems, code `S` in the data), while I is dropped.
 

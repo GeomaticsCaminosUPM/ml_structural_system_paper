@@ -179,7 +179,7 @@ def table4() -> None:
 
 
 def table5() -> None:
-    """Height source of the labeled buildings and the scores with the satellite height alone and with the best source."""
+    """Height source of the labeled buildings and the scores with the GBA height alone and with the best source."""
     src, final = load("height_sources"), load("results_analysis")
     atlas_path = ROOT / "results_gba_only" / "results_analysis.json"
     if src is None or final is None or not atlas_path.exists():
@@ -205,21 +205,21 @@ def table6() -> None:
     if cal is None:
         print("Table 6 skipped: run analysis/local_calibration_experiments.py (extra step) first")
         return
-    names = {**{BASE_EXP[c]: CITY_NAMES[c] for c in BASE_EXP},
-             "loo_guatemala": "LOO Guatemala City", "loo_san_jose": r"LOO San Jos\'e", "loo_santo_domingo": "LOO Santo Domingo",
-             "zona1_to_zona10": "Zona 1 to Zona 10", "mata_redonda_to_san_jose_sample": r"Mata Redonda to San Jos\'e",
-             "ensanche_quisquella_to_santo_domingo_center": "Ensanche to Santo Domingo"}
     sk = lambda v: signed(v / 100).replace(".00", "").replace(f"{abs(v) / 100:.2f}", f"{abs(v):.0f}")
     lines = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
              r" & \multicolumn{2}{c}{Brier score} & \multicolumn{4}{c}{Brier skill (\%)} \\",
-             r"\cmidrule(lr){2-3}\cmidrule(lr){4-7}", r"Experiment & Baseline & Models & Raw & Validation & 50 labels & 300 labels \\", r"\midrule"]
-    for i, (exp, label) in enumerate(names.items()):
-        if i == 3:
+             r"\cmidrule(lr){2-3}\cmidrule(lr){4-7}", r"Setting & Baseline & Models & Raw & Validation & 50 labels & 300 labels \\", r"\midrule"]
+    for k, (title, experiments) in enumerate([("Within-city (trained and tested in the same city)", BASE_EXP),
+                                              ("Leave-one-city-out (trained on the other two cities)", LOO),
+                                              (r"Single-district survey $\to$ larger-area survey, same city", DISTRICT)]):
+        if k:
             lines.append(r"\midrule")
-        r = cal[exp]
-        b0, b = r["baseline_brier"], r["baseline_brier"] * (1 - r["raw"] / 100)
-        lines.append(f"{label} & {b0:.3f} & {b:.3f} & {sk(r['raw'])} & {sk(r['source val'])} & "
-                     f"{sk(r['50 local vs training shares'])} & {sk(r['300 local vs training shares'])} \\\\")
+        lines.append(rf"\multicolumn{{7}}{{l}}{{\textit{{{title}}}}} \\")
+        for city, exp in experiments.items():
+            r = cal[exp]
+            b0, b = r["baseline_brier"], r["baseline_brier"] * (1 - r["raw"] / 100)
+            lines.append(f"{CITY_NAMES[city]} & {b0:.3f} & {b:.3f} & {sk(r['raw'])} & {sk(r['source val'])} & "
+                         f"{sk(r['50 local vs training shares'])} & {sk(r['300 local vs training shares'])} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     write("table6_brier", lines)
 

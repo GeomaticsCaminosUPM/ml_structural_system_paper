@@ -10,6 +10,7 @@ dist/
 # Real datasets and the script that writes the public versions (local only).
 data_private/
 analysis/anonymize_data.py
+analysis/anonymize_repo.py
 logs/
 *.log
 

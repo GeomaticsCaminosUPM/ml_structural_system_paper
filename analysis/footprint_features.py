@@ -39,7 +39,7 @@ SHAPE = [
     "slenderness_bbox", "slenderness_inertia",
 ]
 CONTACT = ["contact_force", "contact_confinementRatio", "contact_angularAcc", "contact_angle"]
-POSITION = "relativePosition"  # called blockPosition by footprint_attributes 1.1
+POSITION = "relativePosition"  # called blockPosition by footprint_attributes 1.0.0
 FEATURES = [*SHAPE, *CONTACT, POSITION]
 CONTACT_BUFFER_M = 0.10
 

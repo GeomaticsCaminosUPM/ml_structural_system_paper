@@ -1,7 +1,7 @@
 [project]
 name = "ml-structural-system-paper"
 version = "1.0.0"
-description = "Data and code to reproduce the paper 'Scaling sparse field surveys of building structural systems to whole cities with footprints and remote sensing'."
+description = "Data and code to reproduce the paper 'Scaling sparse field surveys of building structural systems to whole cities using footprints and remote sensing'."
 readme = "README.md"
 license = "EUPL-1.2"
 requires-python = ">=3.12"
