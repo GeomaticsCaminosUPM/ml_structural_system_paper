@@ -437,6 +437,9 @@ def fig_study_area() -> None:
     halo = [patheffects.withStroke(linewidth=2.2, foreground="white")]
     for ax, (rel, city, survey) in zip(axes.flat, SURVEYS):
         g = gpd.read_file(DATA / rel)
+        # Surveyed buildings without a height or construction year are unlabeled in the public files, so n matches Table 1.
+        public = gpd.read_file(ROOT / "data" / rel, ignore_geometry=True)
+        g.loc[~g["id"].isin(public.loc[public["survey_structural_system"].notna(), "id"]), "survey_structural_system"] = None
         g = g.to_crs(g.estimate_utm_crs())  # meters, so the window and scale bar are true distances
         g["final_class"] = g["survey_structural_system"].map(
             lambda v: LABEL_REPLACEMENTS.get(v, v) if isinstance(v, str) else None)
