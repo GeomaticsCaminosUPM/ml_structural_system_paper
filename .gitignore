@@ -56,3 +56,8 @@ results_gba_only/tables/
 
 # Footprint indices of unsurveyed buildings, computed once by analysis/map_data.py
 cache/
+
+# Python and tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
